@@ -5,12 +5,12 @@ This folder holds the dental branch of SG-Bone. The plan and the literature behi
 | Path | What it holds |
 |---|---|
 | `geometry/socket_geometry.py` | gmsh script: idealized single-root socket in a block of alveolar bone, CalculiX template and initial lattice |
-| `src/` | C++ model: a copy of `long_bone/src` with the socket changes marked `[DENTAL]` |
+| (`src/`) | the old C++ copy of the model, removed on 2026-11-29: the model is `core/src` (`model dental`, [core/README.md](../core/README.md)); the copy is in commit `460bb35` |
 | `tools/` | build (`prepare_run.sh`), CalculiX call (`run.sh`), batches (`run_hong_m1.sh`, `run_sets.py`, `make_sets_m2.py`), scoring and fitting (`score_hong.py`, `identifiability.py`, `submodels.py`, `candidates_m2.py`), analysis (`analyze_socket.py`) and a live replay panel (`live_panel.py`) |
 | `hong/` | Hong 2014 calibration: reference data, results, figures |
 
 ## The socket model
-The model started as the validated long-bone model with only the geometry, the cell source and the load changed (milestone 1). In milestone 2 Melih allowed the dental model to depart from the long-bone rules where the socket needs it (2026-11-16). Every departure is listed in [Departures from the long-bone model](#departures-from-the-long-bone-model); all of them are runtime parameters, and the defaults reproduce milestone 1 bit for bit. The **calibrated dental setting** (Hong 2014) is in [hong/README.md](hong/README.md#milestone-3b-refit-with-the-literature-values). Milestone 3b (2026-11-16) supersedes the values of milestones 2 and 3:
+The model started as the long-bone model with only the geometry, the cell source and the load changed (milestone 1). In milestone 2 the dental model was allowed to depart from the long-bone rules where the socket needs it (2026-11-16). Every departure is listed in [Departures from the long-bone model](#departures-from-the-long-bone-model); all of them are runtime parameters, and the defaults reproduce milestone 1 bit for bit. The **calibrated dental setting** (Hong 2014) is in [hong/README.md](hong/README.md#milestone-3b-refit-with-the-literature-values). Milestone 3b (2026-11-16) supersedes the values of milestones 2 and 3:
 - **Empty socket:** activity 15 days, late factor 0.25, and remodelling from day 28 at 0.03 /day, falling to 0.005 /day from day 60.
 - **β-TCP:** granule envelope 0.52, k = 0.031 /day from day 6, and a graded activity factor of 0.1 at full packing that fades with the granule share.
 
@@ -51,7 +51,7 @@ Mesh: quadratic tetrahedra (C3D10) with straight edges, 0.8 mm in the socket (52
 - `force_stimulus 2` (or `-DFORCE_STIMULUS=2`) gives every element the bone stimulus whatever the mechanics: the biology-only setting used for the calibration. The FE solves are then skipped (`skip_fe_when_forced`), and a run takes about 4 s instead of 30 s.
 
 ### Runtime parameters
-A run folder may hold `params.txt` with `name value` lines; the values used are written to `params_used.txt`. Names and defaults (struct `Params` in `src/header.h`): `farfield_strain` 3e-4, `bc_file` (empty: the far-field step), `bc_file2` (empty) and `bc_switch_day` (1e9), `implant_E` 110000 MPa, `implant_nu` 0.34, `force_stimulus` 0, `skip_fe_when_forced` 1, `stimulus_mode` 0, `lower_window` 1, `activity_days` 15, `late_factor` 0.2, `seed_fraction` 0.3, `lining_voxels` 2, `cover_source` 0, `matrix_day` −1, `remodel_rate` 0, `remodel_day` 14, `remodel_rate2` 0.005, `remodel_day2` 60, `raw_daily` 1.
+A run folder may hold `params.txt` with `name value` lines; the values used are written to `params_used.txt`. Names, defaults and ranges of every key: [core/PARAMETERS.md](../core/PARAMETERS.md). The dental ones: `farfield_strain` 3e-4, `bc_file` (empty: the far-field step), `bc_file2` (empty) and `bc_switch_day` (1e9), `implant_E` 110000 MPa, `implant_nu` 0.34, `force_stimulus` 0, `skip_fe_when_forced` 1, `stimulus_mode` 0, `lower_window` 1, `activity_days` 15, `late_factor` 0.2, `seed_fraction` 0.3, `lining_voxels` 2, `cover_source` 0, `matrix_day` −1, `remodel_rate` 0, `remodel_day` 14, `remodel_rate2` 0.005, `remodel_day2` 60, `raw_daily` 1.
 
 β-TCP granules (all off while `granule_fraction` is 0): `granule_fraction` 0, `granule_dmin` 0.5 and `granule_dmax` 1.0 mm, `granule_overlap` 0.1, `granule_pattern` −1 (run seed + 1000), `tcp_k` 0.031 /day, `tcp_lag` 0, `tcp_k2` −1 (off), `tcp_k_switch` 0, `tcp_E` 3500 MPa, `tcp_nu` 0.3, `tcp_guides` 1, `tcp_guide_day` 0, `tcp_late_mult` 1, `tcp_diff_mult` 1, `tcp_inhibit_days` 0, `tcp_inhibit_graded` 1, `tcp_inhibit_prolif` 1, `tcp_delay` 0, `tcp_delay_all` 1, `tcp_delay_activity` 1, `tcp_wall_exempt` 0. The Hong-calibrated values are in [hong/README.md](hong/README.md#milestone-3b-refit-with-the-literature-values).
 
@@ -79,7 +79,7 @@ A run folder may hold `params.txt` with `name value` lines; the values used are 
 |---|---|---|---|
 | Cell source | marrow and periosteum seeding | 30 % of a 0.2 mm lining on the socket wall (PDL remnants); optional cover source | socket anatomy (milestone 1) |
 | Soft-tissue cover | none | lattice code 14, not a guiding surface | closed flap (milestone 1) |
-| Per-element counts | `int(n·rate)` | stochastic rounding | small socket elements switch off low rates otherwise (milestone 1; Melih kept it as default) |
+| Per-element counts | `int(n·rate)` | stochastic rounding | small socket elements switch off low rates otherwise (milestone 1; kept as default) |
 | Load | 823 N + moment on the bone | far-field strain on the block | the socket itself is not loaded |
 | High-activity period, late reduction | 15 days, rates / 5 | parameters; calibrated (milestone 3b) 15 days and rates × 0.25 (milestone 2: 18 days, × 0.25) | fitted to Hong 2014 |
 | Woven-bone remodelling | none (osteoblasts die only under the resorption stimulus) | `remodel_rate` of the osteoblasts per day are removed and the point becomes marrow / vascular space, which can fill again. Milestone 3b: from day 28 at 0.03 /day, 0.005 /day from day 60 (milestone 2: day 14, fitted) | dog sockets: woven bone peaks near day 30 and turns into marrow mostly by day 60 at 0.023-0.042 /day net, then plateaus (Cardaropoli 2003, Kim 2017; literature/SOCKET_PARAMS_2026-11-16.md). Hong's data cannot identify the rate, so the literature values are used |

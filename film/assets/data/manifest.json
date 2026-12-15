@@ -4,7 +4,7 @@
  "created": "2026-11-07 06:56:07",
  "endianness": "little",
  "run": {
-  "folder": "/home/melihmar/mechanobio_calculix/gunluk_2026-11-07/bagsiz_orijinal_t12345",
+  "folder": "gunluk_2026-11-07/bagsiz_orijinal_t12345",
   "label": "bagsiz_orijinal_t12345: plate unbonded, original stimulus sign, seed 12345, 360 days",
   "build": "isaret=orijinal bayraklar= -DRAW_WRITE_INTERVAL=1",
   "seed": 12345,

@@ -1,0 +1,5 @@
+# SilicoGraft preset: upstream (the code defaults)
+# Deliberately empty: every key keeps its code default, which reproduces the code each model came from
+# (long bone: mechanobio_bone_2, ported in long_bone/src; dental: dental/src before the shared core). The values
+# per model are in core/PARAMETERS.md and core/tests/params_defaults/<model>.txt. This is not a calibrated
+# model: for the hand fit to Hong 2014 see hong_m3b_*.txt.

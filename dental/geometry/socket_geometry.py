@@ -246,6 +246,11 @@ d_wall = np.where(zs >= Z_B, d_cone, d_sph)
 inside = (d_wall < 0) & (zs < 0)
 lattice = np.full((LX, LY, LZ), 11, dtype=np.uint8)
 lattice[zs > 0] = 14
+# [STAGE B] a lattice wider than the bone block (--lattice-margin above ~0.6 mm, used for the socket-wall tests of
+# core/SIGNALS.md) holds soft tissue (14) outside the block's buccal and lingual surfaces and below it; with the
+# default margin no lattice point lies outside the block, so lattice_init.raw is unchanged
+y_buc = np.where(zs >= -5.0, Y_BUC_0 + (Y_BUC_5 - Y_BUC_0) * np.clip(-zs / 5.0, 0.0, 1.0), Y_BUC_5)
+lattice[(ys < y_buc) | (ys > Y_LIN) | (zs < Z_BOT)] = 14
 lattice[inside] = 0
 lattice.tofile(os.path.join(a.out, "lattice_init.raw"))
 print(f"Lattice {LX} x {LY} x {LZ}, origin {ORIGIN}, socket points {int(inside.sum())} ({inside.sum() * 1e-3:.2f} mm3)")

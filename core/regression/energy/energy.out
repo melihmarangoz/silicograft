@@ -1,0 +1,9 @@
+[2026-11-25 03:51:49] energy run: long bone 60 days, OMP_NUM_THREADS=8
+[2026-11-25 03:56:54]   threads 8: 304.710560409 s, exit 0
+[2026-11-25 03:58:00] energy run: long bone 60 days, OMP_NUM_THREADS=16
+[2026-11-25 04:02:41]   threads 16: 280.523066269 s, exit 0
+[2026-11-25 04:03:47] energy run: long bone 60 days, OMP_NUM_THREADS=24
+[2026-11-25 04:08:29]   threads 24: 281.923138347 s, exit 0
+[2026-11-25 04:09:35] energy run: long bone 60 days, OMP_NUM_THREADS=1
+[2026-11-25 04:19:32]   threads 1: 596.848211974 s, exit 0
+[2026-11-25 04:20:33] energy test done

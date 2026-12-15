@@ -85,7 +85,7 @@ npx --yes hyperframes@0.9.19 render \
   assemble under 1 s), about 1.33 s of wall time per frame; RAM stayed at about 6 GB used of 24.
   SwiftShader spreads one frame over all threads, so 8 workers oversubscribe 16 threads (load
   average 100-125) and more workers would not help. Output: 139 MB (H.264, yuv420p).
-- Frame cost (one frame alone, idle lease, SwiftShader; REVIEW3.md "Frame time"): 0.4-1.2 s for
+- Frame cost (one frame alone, idle machine, SwiftShader): 0.4-1.2 s for
   the macro frames, 1.0-1.15 s for stop 1's close-up, 1.2-3.0 s for the c2 and c3 close-ups,
   2.6-3.2 s for the c2/c3 dives and pull-outs (whole slab plus voxels plus shadows; 32.4-32.6 s
   are the heaviest frames of the film). All under 3.5 s.
@@ -108,7 +108,7 @@ ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate 
 ffmpeg -v error -ss 24.5 -i renders/silicograft-dive.mp4 -frames:v 1 /tmp/f735.png
 ```
 
-Compare a few decoded frames with the QA frames in REVIEW3.md (0, 3, 5, 8, 10.5, 12.5, 17, 22,
+Compare a few decoded frames at the QA times (0, 3, 5, 8, 10.5, 12.5, 17, 22,
 24.5, 29, 31.5, 37.33, 43.33, 49.33, 51.97 s). Checked for the pass-3 render: 1920 x 1080,
 30/1 fps, 1560 frames, 52.000 s; `renders/draft3_sheet.jpg` is a 4 x 3 sheet decoded from it.
 

@@ -31,7 +31,7 @@ All runs use the same mesh (0.8 mm socket elements) and the same day-0 seeding. 
 | Case | What changes | Why |
 |---|---|---|
 | `baseline` (seeds 1, 2, 3) | far-field strain 300 µε | assumed low physiological load; see [../README.md](../README.md#mechanics) |
-| `zero_load` | 0 µε | biology without mechanics, with the validated rules |
+| `zero_load` | 0 µε | biology without mechanics, with the long-bone rules |
 | `load_150`, `load_1000` | 150 and 1000 µε | load sensitivity |
 | `biology_only` (seeds 1, 2, 3) | bone stimulus forced in every element | what the cell kinetics alone give |
 | `upstream_counting` | upstream integer truncation of per-element counts | effect of the stochastic rounding |
@@ -85,7 +85,7 @@ FCT on the section, total: baseline 79.5 / 74.8 / 71.2 %, biology-only 73.9 / 58
 ![Biology-only sections](results/m1/analysis/sections_biology_only.png)
 
 ## What the runs show
-1. **With the validated mechanoregulation the socket stops ossifying after two weeks.** At 300 µε the clot sees |ε_min| ≈ 730-860 µε at day 0 (the far-field strain amplified about 2.6 times), so every element starts with the bone stimulus. Bone grows from the walls and reaches 19 % of the section (27 % of the volume) by day 14, against Hong's 26 %. Then it stalls at 22-25 %, while Hong goes to 48 % and 62 %. The cause is mechanical. An element that holds some bone is stiff (rule of mixtures with 17 GPa bone), so under the imposed strain its hydrostatic pressure exceeds 0.15 MPa and the element switches to the fibrous stimulus (median |HP| 0.2 MPa at day 14, 0.6 MPa from day 28). By day 56, 454 of 521 elements are fibrous; the strain stays small (median |ε_min| ≈ 460 µε). New MSCs then become fibroblasts, and osteoblasts only proliferate in elements that still have the bone stimulus. The 15-day drop in cell activity slows things further.
+1. **With the long-bone mechanoregulation the socket stops ossifying after two weeks.** At 300 µε the clot sees |ε_min| ≈ 730-860 µε at day 0 (the far-field strain amplified about 2.6 times), so every element starts with the bone stimulus. Bone grows from the walls and reaches 19 % of the section (27 % of the volume) by day 14, against Hong's 26 %. Then it stalls at 22-25 %, while Hong goes to 48 % and 62 %. The cause is mechanical. An element that holds some bone is stiff (rule of mixtures with 17 GPa bone), so under the imposed strain its hydrostatic pressure exceeds 0.15 MPa and the element switches to the fibrous stimulus (median |HP| 0.2 MPa at day 14, 0.6 MPa from day 28). By day 56, 454 of 521 elements are fibrous; the strain stays small (median |ε_min| ≈ 460 µε). New MSCs then become fibroblasts, and osteoblasts only proliferate in elements that still have the bone stimulus. The 15-day drop in cell activity slows things further.
 2. **No load level fixes this.** With no load every element is in the resorption window (|HP| < 0.0016 MPa, |ε_min| < 400 µε): no cell differentiates and the socket fills with MSCs. At 150 µε the day-0 strain sits on the 400 µε threshold (median 390 µε), so three quarters of the elements start without differentiation and the section reaches only 13 % bone. At 1000 µε elements switch to fibrous sooner, the section reaches 17 %, and cartilage appears coronally (13 % at day 56, from tension under the original sign). The window closes from both sides.
 3. **The cell kinetics alone give about the right pace.** With the bone stimulus forced everywhere, the section total is 26 / 42 / 69 % against 26 / 48 / 62 %, without any fitting. At day 14 the thirds also match (39 / 25 / 20 vs 37 / 28 / 20). Two things differ:
    - The model keeps its apical-to-coronal gradient (58 / 41 / 33 at day 28), whereas in Hong it is gone by week 4 (47 / 47 / 49). MSCs migrate only along non-MSC surfaces, so the clot in the middle and coronal centre fills only by proliferation (see the open column in the section maps).
@@ -94,10 +94,10 @@ FCT on the section, total: baseline 79.5 / 74.8 / 71.2 %, biology-only 73.9 / 58
 5. **Section vs volume:** the volume always has 8-17 points more bone than the central section, because more of the volume lies near the wall. Hong measured sections, so the section is the comparable number.
 6. **Counting:** the upstream integer truncation lowers bone by 2-5 points at 300 µε. With about 85 lattice points per element, the post-day-15 rates are partly switched off by truncation.
 7. **Mesh and seeds:** the biology-only result does not depend on the mesh (0.6 vs 0.8 mm: within 1.5 points). The mechanically coupled baseline moves by up to 4 points on the section, and its cartilage is two to three times higher at days 14-28 (still under 10 %), but the plateau stays. The SD of NB over three seeds is 0.2-2.6 points, small next to the gaps to Hong.
-8. **Reproducibility:** a rerun with the same seed is bit-identical (statistics and the day-56 lattice). The same seed with CalculiX 2.17 (laptop) and 2.21 (pool) gives identical daily statistics. CalculiX runs on one thread (`run.sh`).
+8. **Reproducibility:** a rerun with the same seed is bit-identical (statistics and the day-56 lattice). The same seed with CalculiX 2.17 and 2.21 (two machines) gives identical daily statistics. CalculiX runs on one thread (`run.sh`).
 
 ## Decisions needed before fitting and the β-TCP arm
-*Melih's answers (2026-11-16): fit in the biology-only setting first, then implement and check the soft-tissue-phase stimulus; the dental model may depart from the long-bone rules; central section totals with SDs primary, thirds secondary; one generic root; keep stochastic rounding; few free parameters, report identifiability. See milestone 2.*
+*Decisions (2026-11-16): fit in the biology-only setting first, then implement and check the soft-tissue-phase stimulus; the dental model may depart from the long-bone rules; central section totals with SDs primary, thirds secondary; one generic root; keep stochastic rounding; few free parameters, report identifiability. See milestone 2.*
 
 1. **Mechanoregulation in the socket (the main one).** As implemented, the 0.15 MPa pressure limit applied to element averages caps the socket at about 25 % bone under any load that keeps the clot out of the resorption window. The long-bone model has the same rule; in the socket it shows because 60 % of a strained cavity has to ossify. Options:
    - evaluate the stimulus in the soft-tissue phase only (for example element strain × granulation-tissue modulus), or stop re-classifying elements once they are mostly bone;
@@ -105,7 +105,7 @@ FCT on the section, total: baseline 79.5 / 74.8 / 71.2 %, biology-only 73.9 / 58
    - drop the resorption (no-differentiation) window in the socket, so that an unloaded socket heals by biology;
    - calibrate the empty socket on the biology-only setting and keep mechanics for the implant stage.
 
-   Any of these makes the dental model diverge from the validated long-bone model.
+   Any of these makes the dental model diverge from the long-bone model.
 2. **Load:** magnitude and direction of the far-field strain. No dog value for a soft diet was found; macaque corpus strains during chewing are about 50-200 µε. Under the current rules the result is very sensitive to it (item 2 above).
 3. **Calibration target and weights:** the central section (as Hong) with totals as the primary target (they have SDs; n = 2 dogs at 2 and 4 weeks), and the digitized thirds (no SD) as secondary.
 4. **What may be fitted:** the cell rates, the 15-day high-activity period and the /5 drop (the literature review recommends no latency for small sockets), the wall-lining seeding (30 %, 0.2 mm), and whether to add a coronal cell source (the periosteum-like tissue Hong saw at 8 weeks) or let MSCs enter the clot without a guiding surface. The gradient and the 8-week overshoot point at cell entry into the clot and at missing remodelling/marrow, not at the rates.
@@ -216,7 +216,7 @@ Fitted biology from A, far-field load on the block, 3 seeds (section and volume 
 
 **Recommended dental setting:** `stimulus_mode 1`, `lower_window 0`, `activity_days 18`, `late_factor 0.25`, `remodel_rate 0.03` (from day 14), wall seeding 30 % over 0.2 mm, no clot entry, no cover source, far-field load as the scenario requires.
 
-### Run times (phoenix, 15 runs in parallel, one CalculiX thread each)
+### Run times (remote Linux machine, 15 runs in parallel, one CalculiX thread each)
 | Stage | Runs | Wall time | Per run |
 |---|---|---|---|
 | Coarse grid (biology-only, no FE, sparse output) | 540 | 162 s | 4.4 s |
@@ -240,7 +240,7 @@ All milestone-2 runs used one build of commit 19b8224 (its `build_info.txt` says
 
 ## Milestone 3: the β-TCP arm
 
-### Set-up (coordinator's decisions, 2026-11-16, delegated by Melih)
+### Set-up (2026-11-16)
 - **Biology:** milestone 2's calibrated setting, unchanged: activity 18 days, late factor 0.25, remodelling 0.03 /day (still unidentified). The cells sense the soft-tissue phase, with no lower window. The fitting runs force the bone stimulus, which milestone 2 showed is identical; this is checked again below with granules.
 - **Granules:** explicit spheres, random-packed, 500-1000 µm, lattice code 12 (solid, guiding migration and deposition), each shrinking as it resorbs. In the FE mixture they count as β-TCP (3.5 GPa) while present. Details: [../README.md](../README.md#β-tcp-granules-srcgranulescpp).
 - **Initial granule envelope fraction:** 0.42, since Hong's RB is the histological granule area; 0.2 is run as a sensitivity case.
@@ -266,7 +266,7 @@ The second is the fitted rule. Delaying only differentiation while cells keep mu
 | Refinement | 145 = 29 sets × 5 seeds | delay 10-14, lag 8-12 at k 0.031; k 0.025-0.037 at delay 12, lag 10 | 41 s |
 | Final | 34 | fitted point and 4 variants × 5 seeds (daily output); soft-phase stimulus at 150/300/1000 µε × 3 seeds (FE on) | 43 s (12.4 s per run) |
 
-All on phoenix, 15 runs in parallel, one CalculiX thread each. The grid used the build of commit a6eab60; the later stages used commit 2df6bf4, which only adds `tcp_delay_activity` (default 1 = the grid's behaviour). Both builds reproduce milestones 1 and 2 bit for bit (checked).
+All on a remote Linux machine, 15 runs in parallel, one CalculiX thread each. The grid used the build of commit a6eab60; the later stages used commit 2df6bf4, which only adds `tcp_delay_activity` (default 1 = the grid's behaviour). Both builds reproduce milestones 1 and 2 bit for bit (checked).
 
 ### Fitted granule parameters
 | Parameter | Value | How it was set | Identifiability |
@@ -333,7 +333,7 @@ J = 18.1 ± 14.7 over 5 seeds (totals 9.5, thirds 8.6); the seed-to-seed spread 
 
 ## Milestone 3b: refit with the literature values
 
-### What changed and why (coordinator's decisions, 2026-11-16, delegated by Melih)
+### What changed and why (2026-11-16)
 The literature check (`../literature/SOCKET_PARAMS_2026-11-16.md`) found Hong's 2010 PhD thesis: the same animals, analysed again with its own SDs. It also gave literature values for remodelling, granule packing and the β-TCP delay. Both arms were refitted:
 1. **What Hong measured.** NB is the bone region with marrow counted as soft tissue; RB is the decalcified granule outline. The model already outputs these: marrow points freed by remodelling are empty and count with the FCT, and the granule points are the envelope. Documented in [../README.md](../README.md#lattice-and-cells).
 2. **Granule envelope at day 0:** 0.52 instead of 0.42. Literature range 0.50-0.62; Hong's non-resorbing HA arm covers 52.7 %. k stays at 0.031 /day and the resorption lag is refitted.
@@ -440,7 +440,7 @@ With the soft-tissue-phase stimulus and no lower window, at 150, 300 and 1000 µ
   - Paper J 5.8 → 4.4 and thesis J 7.6 → 2.3 under the new band. New bone at 2 weeks 0 → 7 % (Hong 5, thesis 12). At 4 weeks it rises from 9.9 to 19.3 % (Hong 11, thesis 20).
 - **Code:** per-element clocks, the graded factor, two-phase remodelling, σ and the thesis in scoring. Milestones 1, 2 and 3 are still reproduced bit for bit.
 
-### Run times (phoenix, 15 in parallel)
+### Run times (remote Linux machine, 15 in parallel)
 | Stage | Runs | Wall time |
 |---|---|---|
 | Regression (m1, m2, m3) | 3 | 26 s |
@@ -457,10 +457,10 @@ With the soft-tissue-phase stimulus and no lower window, at 150, 300 and 1000 µ
 4. **Section vs volume packing:** RSA packing is denser near the walls, so the central section shows 4-5 points less granule than the volume. A packing that settles granules (gravity or compaction) would remove this artefact.
 5. **Wall exemption** needs a point-level clock if it is wanted later.
 6. **Remodelling and the 8-week marrow** come from dog point-counting studies that measure differently from Hong. They are used for timing only; the 8-week NB stays Hong's bone-region measure.
-7. **Table S1** (thirds with SDs) is still missing: Wiley's bot check. Melih can download it in his own Firefox.
+7. **Table S1** (thirds with SDs) is still missing.
 
 ## Reproduce
-On a Linux machine with CalculiX, gmsh, meshio, numpy, matplotlib and g++ (the runs here used hwpool lease 56ea on phoenix: Ubuntu, ccx 2.21 from apt, gmsh 4.15.2 from pip):
+On a Linux machine with CalculiX, gmsh, meshio, numpy, matplotlib and g++ (the runs here used Ubuntu, ccx 2.21 from apt, gmsh 4.15.2 from pip):
 
 ```bash
 cd dental
@@ -477,9 +477,9 @@ python3 tools/analyze_socket.py --out ~/sg/ana_m1 --hong hong/data/hong2014_empt
   --maps baseline --maps biology_only --maps claes_sign
 ```
 
-Run times on phoenix (16 threads, one CalculiX thread per run): meshing under a second; one 56-day run 26 s and 120 MB (0.8 mm mesh) or 38 s and 160 MB (0.6 mm); the 11-run batch about 2 minutes including compilation. Times per run are in `results/m1/timing*.csv`.
+Run times (16 threads, one CalculiX thread per run): meshing under a second; one 56-day run 26 s and 120 MB (0.8 mm mesh) or 38 s and 160 MB (0.6 mm); the 11-run batch about 2 minutes including compilation. Times per run are in `results/m1/timing*.csv`.
 
-Milestone 2 (on a lease with the mesh in `~/sg/meshes/m08`):
+Milestone 2 (with the mesh in `~/sg/meshes/m08`):
 
 ```bash
 cd ~/sg && dental/tools/prepare_run.sh meshes/m08 m2/build          # one build; parameters are runtime
@@ -503,9 +503,9 @@ python3 $T/analyze_socket.py --out ana_final --hong $H \
  --case soft_window_150=$(s3 B_soft_lw1_150) --case soft_window_300=$(s3 B_soft_lw1_300) --case soft_window_1000=$(s3 B_soft_lw1_1000) \
  --case element_300=$(s3 B_elem_lw1_300) --maps A_fitted --maps soft_window_150 --maps soft_window_300 --maps element_300
 ```
-`live_panel.py --root m2 --hong $H` (on the lease display, `on-desktop -d`) replays finished runs day by day.
+`live_panel.py --root m2 --hong $H` replays finished runs day by day.
 
-Milestone 3 (lease, mesh `meshes/m08`, build in `m3/build`, `H=../dental/hong/data/hong2014_btcp.csv`):
+Milestone 3 (mesh `meshes/m08`, build in `m3/build`, `H=../dental/hong/data/hong2014_btcp.csv`):
 
 ```bash
 python3 $T/make_sets_m3.py grid > grid3.csv && python3 $T/run_sets.py --build build --sets grid3.csv --out grid
@@ -524,7 +524,7 @@ python3 $T/analyze_socket.py --out ana_final --hong $H --case A_fitted=$(s5 A_fi
  --maps A_fitted --maps V_nodelay --maps V_frac02
 ```
 
-Milestone 3b (lease, build in `m3b/build`):
+Milestone 3b (build in `m3b/build`):
 
 ```bash
 python3 $T/make_sets_m3b.py empty > empty_grid.csv && python3 $T/run_sets.py --build build --sets empty_grid.csv --out empty/grid

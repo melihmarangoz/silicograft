@@ -8,11 +8,9 @@ Licences
 - Files that come from mechanobio_bone_2
   (https://github.com/camille-PM/mechanobio_bone_2) remain under the Apache
   License, Version 2.0, copyright their authors (Camille Perier-Metz et al.):
-  see LICENSE-APACHE-2.0. These are the upstream sources in long_bone/src
-  (header.h, main.cpp, the *.cpp files there except Write_statistics.cpp,
-  which is new and AGPL-3.0, and README.md, upstream's own README). Several of them were
-  modified for the CalculiX port, as listed below; the modifications are
-  SilicoGraft's and fall under AGPL-3.0.
+  see LICENSE-APACHE-2.0. Most of them were modified; the files and the
+  changes are listed below. The modifications are SilicoGraft's and fall under
+  AGPL-3.0.
 - The Apache-2.0 code is combined with the AGPL-3.0 code as both licences
   permit: Apache-2.0 is compatible with the GPLv3 family of licences, so the
   combined work is distributed under AGPL-3.0 while the Apache-2.0 notices
@@ -22,9 +20,33 @@ This product includes software from mechanobio_bone_2 by Camille Perier-Metz.
 The model is described in Perier-Metz C, Cipitria A, Hutmacher DW, Duda GN,
 Checa S. Acta Biomaterialia 145 (2022) 329-341.
 
-Changes to the upstream sources (long_bone/src), all marked [CCX] in the code:
-- The upstream sources were moved into long_bone/src and converted to LF line
-  endings.
+Where the upstream files are
+The model has one source tree, core/src, for the long-bone and the dental
+model. It was made on 2026-11-25 from two older copies, long_bone/src and
+dental/src. Both were removed from the tree on 2026-11-29 and remain in the
+history of this repository (last present in commit 460bb35). The original
+upstream files and upstream's README are in the first commits of the history.
+
+- Unchanged except for LF line endings: Cell_age.cpp, Cell_mitosis.cpp,
+  Lattice_point_in_element.cpp, Plane_intersection.cpp,
+  Write_raw_lattice_file.cpp.
+- Modified: header.h, main.cpp, nrand.cpp, Cell_differentiation.cpp,
+  Cell_migration.cpp, Cell_proliferation.cpp, Extremes_element.cpp,
+  Jump_migration.cpp, Neighbour_presence.cpp, Read_element_file.cpp,
+  Read_node_file.cpp, Read_stimulus.cpp, Update_model.cpp. Each one says
+  "Modified by" at its top.
+- Partly from upstream: Model_long_bone.cpp and Model_dental.cpp hold the
+  code of upstream's Calculate_lattice.cpp and Initialize_lattice.cpp and
+  parts of main.cpp, Update_model.cpp, Cell_migration.cpp and
+  Jump_migration.cpp, modified.
+- core/tests/reference_reader/header.h is an older copy of header.h, kept for
+  a test. It is modified in the same way.
+- All other files in core/src are SilicoGraft's own (AGPL-3.0).
+
+Changes to the upstream sources
+The changes are marked in the code with the tags in brackets.
+
+[CCX] CalculiX port, 2026-11-08:
 - FE coupling ported from Abaqus to CalculiX 2.17: the input deck is written
   in Update_model.cpp, stresses and strains are read from the CalculiX .dat
   output in Read_stimulus.cpp, and the minimum principal strain is computed
@@ -35,16 +57,12 @@ Changes to the upstream sources (long_bone/src), all marked [CCX] in the code:
 - Random numbers come from a seeded std::mt19937 (nrand.cpp, main.cpp).
 - More robust node and element file readers, and clamping to the lattice
   bounds (Read_node_file.cpp, Read_element_file.cpp, Extremes_element.cpp).
-- Write_statistics.cpp (new) writes a daily summary of cell and tissue counts.
+- A daily summary of cell and tissue counts is written.
 - run.bat (Abaqus) was removed and replaced by long_bone/araclar/run.sh.
+- The cell rules (differentiation, proliferation, mitosis, migration,
+  apoptosis, ageing) of the long-bone model are unchanged.
 
-The cell rules (differentiation, proliferation, mitosis, migration, apoptosis,
-ageing) are unchanged.
-
-dental/src is a copy of long_bone/src for the dental extraction-socket model.
-Its upstream files keep the Apache License 2.0 in the same way; Dental_utils.cpp
-and Write_statistics.cpp are SilicoGraft's own (AGPL-3.0). Further changes,
-marked [DENTAL] in the code and described in dental/README.md:
+[DENTAL], [L2A], [L2B] dental socket model, from 2026-11-14:
 - The lattice size and origin come from the geometry script (model_info.h);
   the initial lattice is read from lattice_init.raw, and MSCs are seeded in a
   lining along the socket wall instead of the long-bone marrow and periosteum.
@@ -52,19 +70,27 @@ marked [DENTAL] in the code and described in dental/README.md:
 - A soft-tissue cover over the socket opening is a new lattice code that does
   not guide migration.
 - Per-element cell counts (proliferation, differentiation, apoptosis) use
-  stochastic rounding instead of integer truncation; a compile flag restores
-  the upstream truncation. The rates themselves are unchanged.
+  stochastic rounding instead of integer truncation; a parameter restores the
+  upstream truncation. The rates themselves are unchanged.
 - The CalculiX load step imposes a far-field strain on the bone block, and
   the element hydrostatic pressure and minimum principal strain are written
   out for checking.
 - Later dental rules (runtime parameters, soft-tissue-phase stimulus,
-  remodelling, beta-TCP granules in the new Granules.cpp and
-  Dental_params.cpp, delayed biology of a grafted socket) are listed in
-  dental/README.md, "Departures from the long-bone model".
+  remodelling, beta-TCP granules, delayed biology of a grafted socket, tissue
+  states, vascular options) are listed in dental/README.md, "Departures from
+  the long-bone model".
 
-Everything outside long_bone/src (geometry, tools, results, viewers, website,
-film, dental work) is original to this repository and licensed under AGPL-3.0,
-except the third-party files below.
+[CORE], [LEARN], [CT], [SIG], [STAGE B] to [STAGE E] shared core and signal
+stages, from 2026-11-25:
+- One source tree for both models, chosen at run time; every constant that a
+  calibration needs is a runtime parameter (params.def, params.txt).
+- Hooks for the signal fields and the added cell types (core/SIGNALS.md). All
+  of them are off by default.
+
+Everything that is not listed above as an upstream file (the other model
+files, geometry, tools, results, viewers, website, film) is original to
+this repository and licensed under AGPL-3.0, except the third-party files
+below.
 
 Third-party files (each keeps its own licence)
 - site/vendor/three-0.147.0: three.js r147, MIT licence, copyright 2010-2022
@@ -78,3 +104,6 @@ Third-party files (each keeps its own licence)
   film/assets/fonts/OFL-MonaSans.txt).
 - IBM Plex Sans and IBM Plex Mono (site/assets/fonts/ibm-plex-*.woff2): SIL
   Open Font License 1.1, copyright IBM Corp. (site/assets/fonts/OFL-IBMPlex.txt).
+- Published measurements in dental/literature and dental/hong/data are numbers
+  and short notes taken from the cited papers. The papers themselves are not
+  in this repository.

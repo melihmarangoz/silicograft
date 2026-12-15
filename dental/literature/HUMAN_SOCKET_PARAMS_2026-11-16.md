@@ -3,15 +3,13 @@
 Prepared 2026-11-16, second round after `SOCKET_PARAMS_2026-11-16.md` (dog / Hong 2014). The case: lower-left lateral incisor socket (32) left empty and canine socket (33) grafted with β-TCP (assumed Cerasorb M), both extracted the same day, healing closed or partly open under a bridge pontic, no implant.
 
 **Method.**
-* The existing corpus was searched first: the implant/β-TCP run with its corpus-review extraction table (`15_Dental_Implant_BTCP/literature/corpus_review/PARAMETERS_EXTRACTED.tsv`, plus the full texts behind it).
-* Then Histamin-Paper-Search ran on a new phoenix lease (`xws5`): 15 targeted queries, 887 records, 58 hand-picked candidates.
-* Camoufox (headed, on the lease display) was used for papers the scanner could not fetch. No Sci-Hub, no logins, no Parallel Search.
-* Full texts: `15_Dental_Implant_BTCP/literature/fulltext/human_socket_2026-11-16/` (`INDEX.tsv`). Scanner project: `~/Histamin-Paper-Search/runs/human_socket_2026-11-16/`.
+* The existing corpus was searched first: the implant/β-TCP run with its corpus-review extraction table (`corpus_review/PARAMETERS_EXTRACTED.tsv`, plus the full texts behind it).
+* Then a new search: 15 targeted queries, 887 records, 58 hand-picked candidates. Paper texts are not in this repository.
 
 **Labels.**
 * "Abstract": only the abstract was read.
 * "Secondary": the number is quoted by another paper; the original was not available.
-* "Corpus review": the number comes from the earlier extraction table and was not re-read in this session.
+* "Corpus review": the number comes from the earlier extraction table and was not re-read.
 * DERIVED: computed here; the formula is given.
 
 **Caveat for every human number below.** Human histomorphometry comes from trephine cores (≈2-3 mm wide, 6-10 mm long) taken from the centre of the healing socket at implant placement. The centre is the region that heals last. Dog data (Hong) are whole central sections. To compare the model with human data, it should output a **virtual core**: a central cylinder ≈2.3 mm × 6 mm, starting 1-2 mm below the crest. Whole-socket fractions would be biased high.
@@ -186,7 +184,6 @@ The textbook values should be checked against the book or Couso-Queiruga 2021 be
 4. **JAPID 2026**: 4-month NB is 20.67 % in the abstract and 27.67 % in Table 1.
 5. **Membranes and closure differ**: Sun/Wei put a double collagen membrane over all groups, Leventis left the sites open, Castro and Bienz used no graft. The 32/33 case (pontic, closed or partly open) is closest to Leventis for 33 and to Castro for 32.
 6. **Product**: none of the human socket data are Cerasorb M. Cerasorb M is known only from the sinus (Bednarek: 2.8-21 % residual at 6 mo). Smaller or coated granules (0.25-1 mm, PLGA) in the socket studies may resorb faster than Cerasorb M 500-1000 µm.
-7. **Downloads**: three Camoufox downloads were the wrong document (a Quintessence catalogue instead of JOMI 2014; Angle Orthodontist issue front matter twice). They were caught by an identity check and rejected (`camoufox/rejected/` in the scanner project).
 
 ---
 
@@ -200,11 +197,11 @@ The textbook values should be checked against the book or Couso-Queiruga 2021 be
   * JAPID 2026;
   * Ponte 2021;
   * Gubler 2015 (Iowa thesis);
-  * El-Chaar 2016, Jurišić 2013, Triveni 2012 (via Camoufox).
+  * El-Chaar 2016, Jurišić 2013, Triveni 2012.
 
   Screened and not used: Covani 2022 (animal), Cureus/CCD 2024, Alangkar 2021, L-PRF RCT 2026, Zhang 2023, MacBeth 2022, the 2016 ARP RCT (jcpe.12623), Eraydın 2018 (NJCP, tables unreadable).
 
-**Missing (paywalled or bot-blocked), for Melih, in order of value:**
+**Not read (paywalled), in order of value:**
 
 | # | Paper | DOI / PMID | What it would add |
 |---|---|---|---|
@@ -212,7 +209,7 @@ The textbook values should be checked against the book or Couso-Queiruga 2021 be
 | 2 | Ahn & Shin 2008, Int J Oral Maxillofac Implants 23:1133 | PMID 19216285 | Human NB time course 2-16 wk, healthy vs periodontitis |
 | 3 | Brkovic 2012, Clin Oral Investig (β-TCP/collagen cones ± membrane) and Brkovic 2008, J Can Dent Assoc 74:523 | 10.1007/s00784-011-0531-1; PMID 18644238 | Human β-TCP socket NB / residual at 9 months |
 | 4 | Horowitz 2009, Compend Contin Educ Dent (β-TCP socket graft) | PMID 19998726 | Human β-TCP socket histology |
-| 5 | Amler 1969, Oral Surg Oral Med Oral Pathol 27:309 | 10.1016/0030-4220(69)90357-0 | Day-by-day human timeline (ScienceDirect showed "Are you a robot?": skipped) |
+| 5 | Amler 1969, Oral Surg Oral Med Oral Pathol 27:309 | 10.1016/0030-4220(69)90357-0 | Day-by-day human timeline |
 | 6 | De Risi 2015, Clin Oral Implants Res 26:50 | 10.1111/clr.12288 | Pooled human NB for spontaneous vs alloplast sites |
 | 7 | Chappuis 2013, J Dent Res 92:195S | 10.1177/0022034513506713 | Thin-wall resorption (numbers used here are secondary) |
 | 8 | Couso-Queiruga 2021 IJPRD 41:141; Couso-Queiruga 2021 JCP 48:126 | 10.11607/prd.4969; 10.1111/jcpe.13390 | Socket dimensions by tooth type; post-extraction changes by site |
@@ -224,10 +221,7 @@ The textbook values should be checked against the book or Couso-Queiruga 2021 be
 
 ## 7. Method notes
 
-* Lease: phoenix `xws5`, 2-8 GiB, display on. Melih watched an xterm with the live log and Camoufox headed beside it.
-* All outputs were pulled to the PC: 73 files, every SHA-256 matched. Lease released 2026-11-16 ≈ 19:00 (local).
-* Wiley answered every PDF request with 403. ScienceDirect showed a robot check. Springer and Quintessence pages had no open PDF.
-* Not verified in this session:
+* Not verified:
   * secondary or abstract-only numbers: Trombelli, Ahn & Shin, Amler, Chappuis, Jung 2013, Brkovic 2008, Canellas 2020, Couso-Queiruga 2021, Araújo 2015;
   * values from the corpus-review table that were not re-read: Alfonsi 2020, the sinus β-TCP studies, Peruzzo 2026, Beltrán's residual;
   * the textbook tooth dimensions in §4.

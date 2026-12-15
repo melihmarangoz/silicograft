@@ -63,7 +63,7 @@ Files changed: this file (new), `parameters.csv` (new rows with the prefix `gap.
   * Interradicular septum width.
   * Lingual wall thickness.
   * Labrador socket depth and diameters.
-  The wall widths of [araujo2005] (Table 1) and the P3/P4 distal socket diameters cited in later Vignoletti papers were seen only in search snippets of third-party copies, so they are **not** used. They need the library full texts (Section 8).
+  The wall widths of [araujo2005] (Table 1) and the P3/P4 distal socket diameters cited in later Vignoletti papers were seen only in search snippets, so they are **not** used. They need the full texts (Section 8).
 
 ### 1.2 Values
 
@@ -395,7 +395,7 @@ Caveat: in [barbeck2021] Table 4 the column headed "Intergranular Porosity" hold
 * **Hong 2014 check:**
   * If Hong counted residual graft as solid ceramic area, the 38.3% at week 2 only fits a dense (≈35% porous) Cerasorb granule.
   * If Hong counted the granule outline (envelope), it fits f ≈ 0.5-0.6 minus two weeks of resorption.
-  * This decides how the model's residual-graft output is defined. Check in a legitimate copy of Hong 2014, and use the same definition when comparing with Daif (Cerasorb M).
+  * This decides how the model's residual-graft output is defined. Check in Hong 2014, and use the same definition when comparing with Daif (Cerasorb M).
 * **Zone validation:** with no other quantitative zone data, use Hong Fig. 8 as the only zone target. Use [araujo2009] (apical and lateral first) and [delgadoruiz2018] (middle third slowest) as qualitative checks of the predicted pattern.
 
 ---
@@ -412,7 +412,7 @@ The existing rows were not edited. These are proposals:
 
 ---
 
-## 8. Full text needed (paywalled; download through the university library)
+## 8. Full texts not read (paywalled)
 
 In order of value to the model:
 
@@ -439,9 +439,9 @@ Also worth retrying in a browser: the open Text S1 of [geris2010pcb] (10.1371/jo
 
 ---
 
-## 9. Method and provenance notes
+## 9. Method notes
 
-* **Databases:** PubMed (MCP tool and E-utilities), Europe PMC REST (search, fullTextXML), NCBI efetch, Crossref, OpenAlex, accessdata.fda.gov. Web search was used for leads until it hit its free-tier rate limit, then dropped. Its limit was not worked around.
+* **Databases:** PubMed (MCP tool and E-utilities), Europe PMC REST (search, fullTextXML), NCBI efetch, Crossref, OpenAlex, accessdata.fda.gov. Web search was used for leads.
 * **Spot checks:** these numbers were re-read in the primary source during the merge:
   * [barbeck2021] Table 4, [brennan2014] survival, [nakajima2026] Table 1, [zhang2021atm] Table 2.
   * The FDA 510(k) porosity (K051443, K113282), the Cerasorb M crushing strength, dissolution and resorption time (K192597), and the GEM 21S particle and pore size and topical half-life (P040013 SSED and package insert).

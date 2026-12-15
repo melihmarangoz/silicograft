@@ -11,7 +11,7 @@ The viewer needs the full 0.1 mm lattice of every day, which the normal runs do 
 unbonded/Claes-Heigele sign, bonded/original sign) were re-run on 2026-11-07 with a daily lattice:
 
 ```
-araclar/gunluk_kosu.sh      # in a pool lease: builds with -DRAW_WRITE_INTERVAL=1, zstd-compresses every day
+araclar/gunluk_kosu.sh      # on a Linux machine: builds with -DRAW_WRITE_INTERVAL=1, zstd-compresses every day
 araclar/hucre3b_hepsi.sh    # runs hucre3b_veri.py for the three runs, packages base64 text for the artifact
 ```
 
@@ -83,12 +83,9 @@ be reproduced exactly.
 
 ## Provenance of the design (2026-11-07)
 
-- Cell sizes and shapes: two independent literature summaries (kimi-k3 and gemini-4-argon through
-  OpenCode Go), cross-checked by Claude; disagreements (exaggeration factor, colours) decided by Claude.
-- The visualization layout (whole-callus map + slab "microscope") was checked with the Hermes MoA
-  council.
-- `hucre/hucre_geometri.js` was written by Codex from an exact API spec and fixed by Claude (seam
-  normals, rounder osteoblast, thinner MSC processes). `hucre/hucre_test.html` shows every cell type.
+- Cell sizes and shapes: two independent literature summaries made with language models, cross-checked against each
+  other. The exaggeration factor and the colours are design choices.
+- `hucre/hucre_test.html` shows every cell type of `hucre/hucre_geometri.js`.
 
 ## Colour by property (v4)
 
@@ -147,7 +144,7 @@ plate side, x-/x+).
 
 - Planes: `Frontal` (across the thin x axis, the 28 x 28 "histology" view, the default, drawn as the Face
   camera sees it: plate side on the left), `Sagittal` (across y, seen from the plate side), `Transverse` (across
-  the bone axis, seen from distal). The code keys stay `sagittal`/`koronal`/`enine`. Naming (Melih, 2026-11-08):
+  the bone axis, seen from distal). The code keys stay `sagittal`/`koronal`/`enine`. Naming (2026-11-08):
   the plate is taken as medial, so the x = 0 section that holds the bone axis and the plate direction is the
   frontal (coronal) plane and y = 0 is sagittal. The position is a slider or the up/down keys (left/right stay the day keys);
   each plane keeps its own position.
@@ -192,7 +189,9 @@ The "Kurallar" button in the top bar opens a drawer over the right side of the m
 stay clickable; Esc or "Kapat" closes it). It holds a hand-laid inline SVG graph of the cell types and the
 transitions the C++ model implements, and a detail box.
 
-- Source of truth: `long_bone/src`, not the docs. The rules sit in one JS structure (`KURAL_DUGUM`, `KURAL_KENAR`,
+- Source of truth: `long_bone/src`, not the docs. (`long_bone/src` was removed from the tree on 2026-11-29; the
+  `file:line` references below and in the rule data point into it at commit `460bb35`, e.g.
+  `git show 460bb35:long_bone/src/Read_stimulus.cpp`. The same rules now sit in `core/src`.) The rules sit in one JS structure (`KURAL_DUGUM`, `KURAL_KENAR`,
   `UYARANLAR` in the "Differentiation rule graph" block); every edge has from, to, a short Turkish condition and
   `file:line` references relative to `long_bone/`.
 - What the code does (all per FE element, stimulus from `Read_stimulus.cpp:89-117`, checked in the order
@@ -238,7 +237,7 @@ taken between two days is marked "ara kare: hücre yolları çıkarım". The ima
   days are rendered into the same canvas, then the scene is restored to the current moment, so the main view does
   not jump. Progress bar, "Durdur" to cancel; closing the overlay or changing region also stops it. While the
   overlay is open, the viewer's keyboard shortcuts are blocked so the day underneath cannot change.
-- Right-click saving and clipboard writes inside the real claude.ai artifact frame are not verified (headless
+- Right-click saving and clipboard writes inside the hosted page frame are not verified (headless
   Chromium only).
 
 ## Side-by-side runs ("Yanında", 2026-11-07)
@@ -299,7 +298,7 @@ calls double (one render per half; `renderer.info.render` resets per render, so 
 
 ## Integration fixes across the v4 features (2026-11-07)
 
-From checking the merged features together and the Codex review of d0c646a (`codex_inceleme.md`, items 1-5):
+From checking the merged features together and a code review:
 
 - Caps: a cap's colour is the body's instance colour times the body material's colour, as the body shader does,
   so in Tip mode the cut face has the type colour (it had the bare instance colour on a white material) and in the
@@ -338,7 +337,7 @@ from the run id and a generic note.
 
 Scripted scrub with the test hook (`hucre3b.html?test&gun=240`, `__ic.olc(240, 30)`: 30 one-day steps from day
 240, Plak altı, unbonded/original run, CPU time of the per-day updates without the render; headless Chromium on
-the WSL laptop while other agents were running, medians of three passes, `performance.now()` resolution 0.1 ms):
+a busy laptop, medians of three passes, `performance.now()` resolution 0.1 ms):
 
 | per day step | before | after |
 |---|---|---|
@@ -403,7 +402,7 @@ overlaps), over box positions every 1 mm inside the callus region. Decoding the 
 assembling it takes ~0.2 s in Node (the browser does it tile by tile between frames). The whole artifact (page, the
 existing data and the package) is 330 files and 57.5 MB.
 
-Extraction ran locally on the WSL laptop (`nice`, one day at a time; peak RSS 0.64 GB, 0.87 GB for the bonded run), so no pool lease was needed.
+Extraction ran on a laptop (`nice`, one day at a time; peak RSS 0.64 GB, 0.87 GB for the bonded run).
 
 ### Correctness test (`araclar/hucre3b_paket_test.py`)
 
@@ -512,7 +511,7 @@ defaults for phone-only elements), and the markup is the desktop markup until th
 
 ## Performance (2026-11-07)
 
-Measured on a GPU pool machine (RTX 3080 Laptop, Chrome, ANGLE Vulkan), old vs new: play at 12 days/s went from
+Measured on a remote GPU machine (RTX 3080 Laptop, Chrome, ANGLE Vulkan), old vs new: play at 12 days/s went from
 56 to 60 fps (37.9 to 60 fps with the CPU slowed 2x, as on battery), the slider from 51 to 60 fps, and long tasks
 during play from 75 to 0 per 10 s. Every drawn surface and cell count is unchanged, and the 3D image is
 pixel-identical.

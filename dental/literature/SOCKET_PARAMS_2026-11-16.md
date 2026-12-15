@@ -3,10 +3,10 @@
 Prepared 2026-11-16 for SilicoGraft dental (calibration on Hong et al. 2014, Clin Oral Implants Res, doi:10.1111/clr.12041). It answers five open questions about the parameters the model currently fits or assumes: woven-bone remodelling, the Cerasorb variant and granule packing, β-TCP resorption, the early delay of bone formation under β-TCP, and Hong's Table S1. It builds on `GAPS_SEARCH.md` (section 6) and does not repeat it.
 
 **How the numbers were obtained.**
-* Primary papers were read in full where a legitimate copy was available. "Abstract" means only the abstract was available and the number comes from it.
-* New search: Histamin-Paper-Search on a phoenix hardware-pool lease, project `~/Histamin-Paper-Search/runs/socket_params_2026-11-16/` (17 targeted queries in PubMed, Europe PMC and OpenAlex, 590 records, 61 candidates selected by hand). Open PDFs that the scanner could not fetch were opened with Camoufox (headed) on the lease. No Sci-Hub, no logins, no Parallel Search. Full texts: `15_Dental_Implant_BTCP/literature/fulltext/socket_params_2026-11-16/` (with `INDEX.tsv`).
+* Primary papers were read in full where available. "Abstract" means only the abstract was available and the number comes from it.
+* New search: 17 targeted queries in PubMed, Europe PMC and OpenAlex, 590 records, 61 candidates selected by hand. Paper texts are not in this repository.
 * Values I computed are marked DERIVED; the formula is given next to them.
-* **The most important new source** is Ji-Youn Hong's 2010 PhD thesis (Yonsei University, supervisor C.-K. Kim). It reports the same experiment as Hong 2014 (same 8 beagles, same 4 groups and materials) with its own histomorphometry: whole-socket means with SDs, a definition of each tissue class, and the decalcification protocol. It is open in the Yonsei repository (handle 22282913/133409) and was downloaded with Camoufox.
+* **The most important new source** is Ji-Youn Hong's 2010 PhD thesis (Yonsei University, supervisor C.-K. Kim). It reports the same experiment as Hong 2014 (same 8 beagles, same 4 groups and materials) with its own histomorphometry: whole-socket means with SDs, a definition of each tissue class, and the decalcification protocol. It is open in the Yonsei repository (handle 22282913/133409).
 
 ---
 
@@ -22,7 +22,7 @@ Prepared 2026-11-16 for SilicoGraft dental (calibration on Hong et al. 2014, Cli
 | Q3 β-TCP resorption, dog socket | k = 0.031 /day | **k = 0.031 /day** on the envelope, from f0 = 0.52-0.60, with a 0-4 day lag | 0.027-0.034 /day | Medium-high | Hong paper 0.031, Hong thesis 0.027 (weeks 2-8); predicts 4.4 % at 12 weeks vs 3.7 ± 2.5 % measured by Koga 2020 |
 | Q3 β-TCP resorption, human | – | **k ≈ 0.005-0.016 /day** (2-6 times slower than dog sockets; slowest far from host bone) | – | Low | Human sinus, Cerasorb M, 6 months (Bednarek 2011, Table VI) |
 | Q4 early delay under β-TCP | – | **Yes.** New bone with β-TCP / empty socket = **0.19-0.46 at 2 wk, 0.23-0.37 at 4 wk, 0.69-0.78 at 8 wk**; equal or higher at 12-24 wk | – | Medium | Hong paper and thesis; Araújo 2010; Koga 2020; Lee 2020; Leventis 2018 |
-| Q5 Table S1 | – | **Not obtained.** The Wiley supplement link shows a Cloudflare "Verify you are human" check, so it was skipped. The thesis has no zone table | – | – | Section 5 |
+| Q5 Table S1 | – | **Not obtained.** The thesis has no zone table | – | – | Section 5 |
 
 Also needed before calibrating the β-TCP arm (Section 6): Hong's paper and thesis disagree by up to 12 points on the same animals. That spread is a better error band for the 4- and 8-week targets than the reported SDs.
 
@@ -199,8 +199,8 @@ Mechanism as described by the authors: in Hong, the multinucleated cells and inf
 
 ## 5. Q5: Hong 2014 Table S1
 
-* Exists as `clr12041-sup-0001-TableS1.doc` ("Results of histometric analysis at different levels of control and experimental sites"; paper p. 8). Link: `https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fclr.12041&file=clr12041-sup-0001-TableS1.doc`
-* Requests from inside the browser session returned HTTP 403. Opening the link in Camoufox showed a Cloudflare "Performing security verification / Verify you are human" page (screenshot `camoufox/probe0.png` in the scanner project). Per the rules it was skipped. Wiley usually serves supporting information without a subscription, so Melih can most likely download it in his own Firefox after the check, without VETİS.
+* Exists as `clr12041-sup-0001-TableS1.doc` ("Results of histometric analysis at different levels of control and experimental sites"; paper p. 8).
+* It was not obtained for this check.
 * The 2010 thesis has **no zone-wise table**. It reports whole-socket means and SDs (Tables 1-3) and describes the zones only qualitatively. So the thesis does not replace Table S1. The digitized Fig. 8 thirds remain the only zone data, with no SDs.
 
 ---
@@ -224,25 +224,21 @@ Mechanism as described by the authors: in Hong, the multinucleated cells and inf
 
 ---
 
-## 7. Papers: obtained, read, missing
+## 7. Papers: read and not read
 
-**Read in full (already in the corpus, not downloaded again):** Hong 2014 (`runs/implant_btcp_imaging_2026-10-27/pdfs/1dfafad3aa70231e`), Araújo 2010 β-TCP (`b8b891b23438c9b8`), Koga 2020 (`208f2bf6955c1236`), Lee 2020 (`6d9c9b4d717a9b6c`).
+**Read in full:** Hong 2014, Araújo 2010 β-TCP, Koga 2020, Lee 2020, and:
+* Hong 2010 PhD thesis (Yonsei repository);
+* Bednarek 2011 Dr. med. dent. thesis (Charité, doi:10.17169/refubium-8268);
+* Merten 2001 J Craniofac Surg (doi:10.1097/00001665-200101000-00010);
+* Hirota 2009 Dent Mater J (doi:10.4012/dmj.28.153; rat defects, not used);
+* open access, used: Kim 2017 JPIS, Vieira 2015 PLoS One, Leventis 2018 Dent J, Chappard 2015 Front Endocrinol, Udeabor 2023 Bioengineering (secondary);
+* open access, screened only, not needed: Ishikawa 2018, Kozakiewicz 2020, Ghanaati 2013, Ho 2016, Leventis 2016, Adel-Khattab 2020, Mashimo 2019.
 
-**Downloaded on the lease and read** (now in `fulltext/socket_params_2026-11-16/`, see `INDEX.tsv`):
-* Camoufox:
-  * Hong 2010 PhD thesis (Yonsei repository);
-  * Bednarek 2011 Dr. med. dent. thesis (Charité, doi:10.17169/refubium-8268);
-  * Merten 2001 J Craniofac Surg (doi:10.1097/00001665-200101000-00010);
-  * Hirota 2009 Dent Mater J (doi:10.4012/dmj.28.153; rat defects, not used).
-* Scanner (open access):
-  * used: Kim 2017 JPIS, Vieira 2015 PLoS One, Leventis 2018 Dent J, Chappard 2015 Front Endocrinol, Udeabor 2023 Bioengineering (secondary);
-  * screened only, not needed: Ishikawa 2018, Kozakiewicz 2020, Ghanaati 2013, Ho 2016, Leventis 2016, Adel-Khattab 2020, Mashimo 2019.
-
-**Missing: paywalled (Wiley/Springer/Elsevier/Quintessence), for Melih to download, in order of value.**
+**Not read (paywalled), in order of value:**
 
 | # | Paper | DOI / PMID | What it would add |
 |---|---|---|---|
-| 1 | Hong 2014 **Table S1** (.doc) | link in Section 5 | SDs and values per third. Blocked only by the Cloudflare check |
+| 1 | Hong 2014 **Table S1** (.doc) | link in Section 5 | SDs and values per third. |
 | 2 | Cardaropoli 2003, J Clin Periodontol 30:809 | 10.1034/j.1600-051X.2003.00366.x | Tissue fractions per compartment and day (1-180 d): the woven → marrow curve for Q1 |
 | 3 | Scala 2014, Clin Oral Implants Res 25:288 | 10.1111/clr.12148 | Monkey time course 4-180 d |
 | 4 | Suba 2004, Int J Oral Maxillofac Implants 19:832 | PMID 15623058 | Cerasorb in beagle sockets: residual at 6/12/24 wk (bone 30.8 % at 6 wk in the abstract) |
@@ -256,13 +252,7 @@ Mechanism as described by the authors: in Hong, the multinucleated cells and inf
 | 12 | Delgado-Ruiz 2018, Clin Oral Implants Res | 10.1111/clr.12942 | Residual graft by thirds vs compaction force |
 | 13 | Ghanaati 2010, Acta Biomater 6:4476; Zerbo 2004, Clin Oral Implants Res 15:724 | 10.1016/j.actbio.2010.07.006; 10.1111/j.1600-0501.2004.01055.x | Cerasorb variants' physical data; human Cerasorb histomorphometry |
 
-Also blocked: Wiley showed a bot check on the landing page of doi:10.1111/j.1600-0501.2011.02240.x (permanent grafts, dog). The scanner's per-record results are in the project's `decisions.tsv` and `camoufox/camoufox_results.jsonl`.
-
 ## 8. Method notes
 
-* Lease: phoenix, `9cj2`, 2 GiB-8 GiB, display on. The scanner and Camoufox ran on it; Melih could follow the live log in an xterm on the lease display.
-* All outputs were pulled to the PC: 73 files, every SHA-256 matched. Lease released 2026-11-16 18:17 (local).
-* Scanner project: `~/Histamin-Paper-Search/runs/socket_params_2026-11-16/` (SQLite DB, `papers.json`, `queries/`, `candidates.tsv`, `decisions.tsv`, `CHECKPOINT.md` with notes, `camoufox/` with downloads, logs and probe screenshots).
 * OpenAlex queries were limited to one page, so 4 searches are still "pending" by design. The 445 unscoped records were not reviewed (outside this check).
-* Wiley answered every PDF request with 403 or redirected to the abstract page (not entitled). That includes articles marked open access in OpenAlex.
-* Not verified here: Cardaropoli 2003, Scala 2014, Trombelli 2008, Araújo 2015, Cardaropoli 2005 and Suba 2004 numbers come from abstracts only. Zerbo 2001 and Szabo 2005 are quoted second-hand (Bednarek 2011). Hong's Fig. 8 thirds are digitized values (±1 point) from the earlier session.
+* Not verified here: Cardaropoli 2003, Scala 2014, Trombelli 2008, Araújo 2015, Cardaropoli 2005 and Suba 2004 numbers come from abstracts only. Zerbo 2001 and Szabo 2005 are quoted second-hand (Bednarek 2011). Hong's Fig. 8 thirds are digitized values (±1 point).

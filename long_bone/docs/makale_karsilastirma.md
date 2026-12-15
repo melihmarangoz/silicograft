@@ -1,6 +1,6 @@
 # Perier-Metz ve ark. 2022 (Acta Biomater 145:329–341) ile modelimizin karşılaştırması
 
-Kaynak: `Perier-Metz et al. - 2022 - An in silico model predicts the impact of scaffold design in large bone defect regeneration.pdf` (VETİS üzerinden, 11.10.2026). Bu makale `mechanobio_bone_2` kodunun yayını.
+Kaynak: Perier-Metz ve ark. 2022, "An in silico model predicts the impact of scaffold design in large bone defect regeneration" (doi:10.1016/j.actbio.2022.04.008). Bu makale `mechanobio_bone_2` kodunun yayını.
 
 ## FE modeli: makale ve bizim model
 | Öğe | Makale (boş defekt) | Bizim CalculiX modeli | Uyum |

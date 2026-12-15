@@ -268,7 +268,7 @@ A stencil-buffer cap was tried first and dropped: a depth-stencil canvas made ev
 
 ## Cell slabs (pass 3, SPEC P3-2)
 
-`assets/js/cells/slab.js` ports the sister cell viewer (`~/mechanobio-hucre`, branch `hucre-gorunumu`, commit 3b7e79f, `long_bone/web3d_uygulama/hucre3b.html`) to three r170: the procedural cells (`assets/js/vendor/hucre_geometri.js`, plus `assets/js/cells/hucre_geometri_lod.js` for coarser levels of the same cells), the membrane material with its rim glow and wobble (`hucreMalzemesi`, `kenarParlamasi`, `sekilDegistir`), the noise-textured matrix materials (`dokuDeseni`, `matrisMalzemesi`), the marching-cubes matrix isosurfaces of the smoothed agent density (`alanlar`, `matrisGuncelle`), the clot gel and fibrin threads (`fibrinKur`, `fibrinGuncelle`), the osteoblast/osteocyte rule, the per-site offsets and size spread, cells at 1.5x true size, and the inferred motion, division and differentiation between days (`gecis`, `hucreAni`). Data: `assets/data/cells/` (raw `MBR2` files, format and provenance in its `README.md`).
+`assets/js/cells/slab.js` ports the cell viewer (`long_bone/web3d_uygulama/hucre3b.html`) to three r170: the procedural cells (`assets/js/vendor/hucre_geometri.js`, plus `assets/js/cells/hucre_geometri_lod.js` for coarser levels of the same cells), the membrane material with its rim glow and wobble (`hucreMalzemesi`, `kenarParlamasi`, `sekilDegistir`), the noise-textured matrix materials (`dokuDeseni`, `matrisMalzemesi`), the marching-cubes matrix isosurfaces of the smoothed agent density (`alanlar`, `matrisGuncelle`), the clot gel and fibrin threads (`fibrinKur`, `fibrinGuncelle`), the osteoblast/osteocyte rule, the per-site offsets and size spread, cells at 1.5x true size, and the inferred motion, division and differentiation between days (`gecis`, `hucreAni`). Data: `assets/data/cells/` (raw `MBR2` files, format and provenance in its `README.md`).
 
 ### API
 
@@ -474,7 +474,7 @@ b3's end look that b4 continues), `cutOpacity` 0, `hullOpacity` 0, `macroClip`, 
 the stubs yet: depth of field at the closest moment, cell-level choreography, any check of
 SPEC P3-4's "two cell types in focus".
 
-## Integration pass 3 (changes in behaviour; details in REVIEW3.md)
+## Integration pass 3 (changes in behaviour)
 
 - Depth of field: drawn through `dofTarget` and the BokehPass onto the canvas, no longer
   through the EffectComposer (see "Look as built", Depth of field). The DOF frames now look
@@ -489,7 +489,7 @@ SPEC P3-4's "two cell types in focus".
 Frame times after these changes (SwiftShader, 1920 x 1080, the idle remote machine, `/tmp/sgpass3/
 intbench/intbench.mjs`): b2 close-up 1.05-1.15 s; c2 dive 2.6-3.0 s, close-up 1.2-3.0 s; c3
 dive 2.6-3.0 s, close-up 1.9-2.3 s, pull-out 3.0-3.2 s (32.4-32.6 s, the heaviest frames of the
-film); macro frames 0.4-1.2 s. The full table is in REVIEW3.md "Frame time".
+film); macro frames 0.4-1.2 s.
 
 ## Pass 4 (2026-11-08): opening, voxel walls, duplicate cortex/plate, cell-type labels
 
@@ -601,5 +601,5 @@ Dropped by the rule (the data): c2 "Fibroblast" (no fibroblast in the slab at da
 c3 "Fibroblast" (1-15 fibroblasts exist from day 325; 8 keep their site through 331-346, none
 of them inside the frame for the whole window). The chondrocyte label is short (about 0.4 s at
 full opacity): the run has chondrocytes only from day 325 (31.4 s), at the end of the stop. The fade-out of each label is the last 12 frames before "Off". Frame time
-with labels (SwiftShader, lease): 0.8-1.5 s at the labelled close-ups; the c3 pull-out (32.4-
+with labels (SwiftShader): 0.8-1.5 s at the labelled close-ups; the c3 pull-out (32.4-
 32.6 s, no labels from 32.55 s) stays the heaviest at 3.1-3.3 s.

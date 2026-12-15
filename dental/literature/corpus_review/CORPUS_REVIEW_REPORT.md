@@ -1,6 +1,6 @@
-# Corpus review: all downloaded papers (2026-10-31)
+# Corpus review: 1,073 papers (2026-10-31)
 
-This review screens every full text collected by the `Histamin-Paper-Search` run `implant_btcp_imaging_2026-10-27`. It serves two purposes:
+This review screens every full text collected by one literature search (2026-10-27). It serves two purposes:
 - **A.** Find serial 3D imaging (CT, CBCT, micro-CT or MRI) to validate the simulation against.
 - **B.** Find parameters for the model.
 
@@ -9,14 +9,13 @@ The simulation scenario is an immediate implant in a fresh extraction socket, wi
 ## Method and files
 - **Corpus:** 1,073 full texts.
   - 804 papers already read by the search tool (222 included and 582 excluded for imaging).
-  - 263 PDFs that were downloaded later but never read (text extracted with pypdf).
-  - 6 renamed copies.
-- **Screening:** 8 parallel agents read a compact card for every paper (title, start of the text, keyword snippets). They opened the full text when a card was unclear.
+  - 263 papers added later, and 6 duplicates.
+- **Screening:** 8 parallel AI agents read a compact card for every paper (title, start of the text, keyword snippets). They opened the full text when a card was unclear.
   - Scores: imaging score 3 for 14 papers, 2 for 161, 1 for 248, 0 for 650.
   - 222 papers were flagged for a deep read.
-- **Deep read:** 8 parallel agents extracted the numbers from those 222 papers, using tables, results and figure captions.
+- **Deep read:** 8 parallel AI agents extracted the numbers from those 222 papers, using tables, results and figure captions.
 - **Output files** (this folder):
-  - `SCREENING_ALL.tsv`: every paper, with score, categories, notes and a provenance flag.
+  - `SCREENING_ALL.tsv`: every paper, with score, categories, notes.
   - `IMAGING_SERIES.tsv`: 188 papers with serial 3D imaging. For each: modality, time points, measures at each time point, figures, raw data, whether graft and bone were separated.
   - `PARAMETERS_EXTRACTED.tsv`: 2,557 values from 221 papers, one row per arm and time point, each with its source location.
     - socket geometry 1,080
@@ -27,7 +26,6 @@ The simulation scenario is an immediate implant in a fresh extraction socket, wi
     - growth factors and cells 133
     - early healing 94
   - `PAPER_NOTES.md`: notes and caveats for each of the 222 papers.
-- **Working files** (scripts, cards, per-batch outputs): `~/dental_corpus_review/` on the Linux side.
 
 Numbers were copied as printed. Values shown only in graphs are marked "graph only". Spot checks against the source texts (Elsheikh 2023, Hong 2014, Daif 2013) matched. The extracted rows have not all been checked by hand. Re-read the source before using any number in a publication.
 
@@ -175,6 +173,6 @@ Keep using the values in `../LITERATURE_REPORT.md` and `../GAPS_SEARCH.md` for t
 
 ## Suggested next steps
 1. Adopt the virtual-CBCT output and species-specific β-TCP resorption in the model design.
-2. Decide the primary human target (proposed: Elsheikh 2023). Optionally ask its corresponding author for the CBCT data. That is an e-mail and needs the user's approval.
+2. Decide the primary human target (proposed: Elsheikh 2023). Optionally ask its corresponding author for the CBCT data.
 3. Read the PDFs whose tables are missing, starting with 1305-7456.178298.
 4. Re-check the Hong and Xu numbers against the publisher versions.

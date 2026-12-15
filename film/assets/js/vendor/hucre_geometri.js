@@ -1,7 +1,7 @@
 // Vendored, read-only copy of long_bone/web3d_uygulama/hucre/hucre_geometri.js
-// from ~/mechanobio-hucre, branch hucre-gorunumu, commit 3b7e79f0ce421b3380495f73e8f29fc84cc96361.
+// from this repository.
 // Procedural MSC, fibroblast, chondrocyte, osteoblast and osteocyte meshes in micrometres
-// (sizes from literature summaries; see HUCRE3B.md on that branch). Only change: the
+// (sizes from literature summaries; see HUCRE3B.md). Only change: the
 // export line at the end, so the film's ES modules can import it. Do not edit; re-copy.
 // Procedural cell meshes. Dimensions are in micrometres.
 // Classic script (no ES module): defines the global hucreGeometrileri(THREE, options).

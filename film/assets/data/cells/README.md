@@ -5,13 +5,12 @@ Lattice slabs of run `bagsiz_orijinal_t12345` (unbonded plate, original sign, se
 
 ## Source
 
-- Repository `~/mechanobio-hucre`, branch `hucre-gorunumu`, commit `3b7e79f`
-  (3b7e79f0ce421b3380495f73e8f29fc84cc96361).
+- This repository.
 - `long_bone/web3d_uygulama/veri/bolgeler.json` -> `bolgeler.json` (copied byte for byte; it also
   lists `goc_cephesi`, whose data is not copied).
 - `long_bone/web3d_uygulama/veri/bagsiz_orijinal_t12345/roi_<region>.b64.txt` -> `roi_<region>.bin`
   for `ilik_ucu`, `korteks_ucu`, `plak_alti`.
-- Written by `long_bone/araclar/hucre3b_veri.py cikar` on that branch (the viewer reads it with
+- Written by `long_bone/araclar/hucre3b_veri.py cikar` (the viewer reads it with
   `roiCoz` in `hucre3b.html`).
 
 ## Decoding

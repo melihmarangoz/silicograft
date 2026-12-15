@@ -1,6 +1,6 @@
 # Addendum to BRIDGE_PARAMS_2026-11-16.md: full-text check
 
-2026-11-17. Twenty-four of the 26 papers that the first round could not obtain arrived as full texts. They are local copies outside the repository (`15_Dental_Implant_BTCP/literature/fulltext/hermes_2026-11-17_bridge/`, with INDEX.tsv), checked by first-page title. Every model input marked "abstract", "secondary" or "unverified" in the first round was re-read in them. Page numbers are journal pages.
+2026-11-17. Twenty-four of the 26 papers that the first round could not obtain were then read in full. Paper texts are not in this repository. Every model input marked "abstract", "secondary" or "unverified" in the first round was re-read in them. Page numbers are journal pages.
 
 Still missing:
 - Song 2022 (doi:10.11607/prd.5352);

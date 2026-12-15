@@ -1,0 +1,10 @@
+** Load step for the bc_file2 part of the bc_file cases of core/regression/run_regression_extra.sh, used from real
+** day bc_switch_day on: mesio-distal tension of the distal face.
+*STEP
+*STATIC
+1., 1., 1e-05, 1.
+*BOUNDARY
+DISTAL, 1, 1, 0.002
+*EL PRINT, ELSET=SOCKET
+S, E
+*END STEP

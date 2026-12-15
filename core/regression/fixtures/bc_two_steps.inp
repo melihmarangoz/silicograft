@@ -1,0 +1,21 @@
+** Load steps for the bc_file cases of core/regression/run_regression_extra.sh, for any socket mesh of
+** dental/geometry/socket_geometry.py or socket_from_masks.py (their templates fix MESIAL in x and PIN_A, PIN_B).
+** Step 1: mesio-distal compression of the block; step 2: less compression plus a vertical shear of the distal
+** face. The model takes, per element, the step farthest outside the bone window (Read_stimulus.cpp).
+*STEP
+*STATIC
+1., 1., 1e-05, 1.
+*BOUNDARY
+DISTAL, 1, 1, -0.003
+*EL PRINT, ELSET=SOCKET
+S, E
+*END STEP
+*STEP
+*STATIC
+1., 1., 1e-05, 1.
+*BOUNDARY
+DISTAL, 1, 1, -0.0015
+DISTAL, 3, 3, -0.002
+*EL PRINT, ELSET=SOCKET
+S, E
+*END STEP

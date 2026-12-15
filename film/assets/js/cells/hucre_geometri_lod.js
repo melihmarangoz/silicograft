@@ -1,5 +1,5 @@
 // Level-of-detail variant of ../vendor/hucre_geometri.js (the cell viewer's procedural cells,
-// ~/mechanobio-hucre branch hucre-gorunumu, commit 3b7e79f). The code is the vendored function with
+// this repository). The code is the vendored function with
 // one change: `detail` scales the tessellation counts (surface segments and rings, tube sides and
 // steps). The PRNG calls do not depend on those counts, so every detail level draws the SAME cells
 // (same sizes, processes, noise phases), only with fewer triangles; detail = 1 reproduces the vendored

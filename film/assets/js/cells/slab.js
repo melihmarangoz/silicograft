@@ -1,6 +1,6 @@
 // Cell slabs (SPEC P3-2): the cell viewer's slab rendering, ported to the film.
 //
-// Source: ~/mechanobio-hucre, branch hucre-gorunumu, commit 3b7e79f,
+// Source: this repository,
 // long_bone/web3d_uygulama/hucre3b.html (three r147, classic scripts). This module keeps its
 // look and rules and translates them to three r170 ES modules:
 //   hucreMalzemesi, kenarParlamasi, sekilDegistir   -> cellMaterial, rimGlow, shapeShift

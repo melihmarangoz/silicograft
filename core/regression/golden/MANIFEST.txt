@@ -1,0 +1,18 @@
+# Golden outputs of core/src (core/regression/run_golden.sh store). md5 lists: golden/<case>.md5, paths
+# relative to the run folder; inputs copied into the run folder (mesh files) are listed too, except
+# mesh_summary.json (it holds the mesh folder's path).
+made: 2026-12-07 06:26:51 +0300
+source: c9ee085
+g++: g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+ccx: This is Version 2.21
+gmsh: 4.15.2
+cases (name | model | build flags | seed | params):
+  dental_bio|dental||1|force_stimulus=2;raw_daily=1;late_factor=0.25;activity_days=15;remodel_rate=0.03;remodel_day=28;remodel_rate2=0.005;remodel_day2=60
+  dental_fe|dental||1|raw_daily=1;stimulus_mode=1;lower_window=0;farfield_strain=0.0003;late_factor=0.25;activity_days=15;remodel_rate=0.03;remodel_day=28;remodel_rate2=0.005;remodel_day2=60;granule_fraction=0.52;tcp_k=0.031;tcp_lag=6;tcp_diff_mult=0.1;tcp_inhibit_days=1000;tcp_inhibit_graded=1;tcp_inhibit_prolif=1
+  long_bone|long_bone|-DNUMBER_ITERATIONS_OVERRIDE=20|12345|
+build: core/build.sh (-O2 -std=c++17 -w + the build flags), CalculiX 1 thread (SG_CCX_THREADS=1, OMP_NUM_THREADS=1)
+updated 2026-12-15: only the params_full.txt line of each list, for the gf_ keys that stages D and E added to
+  params.def. The file depends on the parameters alone; the new sums come from the current core/src. All other lines
+  are those of the run named above.
+since 2026-12-15 core/build.sh also passes -ffp-contract=off. The sums did not change: the g++ of the run above targets
+  plain x86-64, which has no fused operations (core/regression/README.md, "Machines").

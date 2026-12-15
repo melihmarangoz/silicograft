@@ -15,9 +15,9 @@ side-by-side runs, frame/movie export with a day stamp (website only).
 ## Source code study (`kod/`)
 
 All four are open source, so we read the code instead of reverse engineering the binaries. Shallow clones,
-read only, nothing built or run. `kod/BRIEF.md` is the shared brief (questions A-K); one note per tool, each
-with commit hashes and file:line citations. PhysiCell, CompuCell3D and BioDynaMo were read by Claude
-subagents, Morpheus by Codex (gpt-6.1-terra); sampled citations were checked against the source.
+read only, nothing built or run. One note per tool answers the same questions (A-K), each
+with commit hashes and file:line citations. The code was read with AI tools; sampled citations were checked against
+the source.
 
 What the code adds to the hands-on notes:
 - It explains yesterday's puzzles: PhysiCell Studio re-reads files on every redraw (slow frames) and its

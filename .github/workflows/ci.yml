@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hong dog mesh
+        run: |
+          pip install gmsh==4.15.2 meshio==5.3.5 numpy   # the versions of the goldens (golden/MANIFEST.txt)
+          sudo apt-get update && sudo apt-get install -y libglu1-mesa libxcursor1 libxinerama1 libxft2
+          python dental/geometry/socket_geometry.py --out "$RUNNER_TEMP/dog"
+      - name: Build core/src (warnings shown, not errors)
+        # core/build.sh passes -w; the same command without it, so the warnings appear in the log
+        run: g++ -O2 -std=c++17 -Wall -Wextra -I"$RUNNER_TEMP/dog" core/src/*.cpp -o "$RUNNER_TEMP/mechanobio"
+      - name: Unit tests (signal solver, parameter table params.def)
+        run: core/tests/run_tests.sh
+      - name: Self-test of the regression comparison
+        run: core/regression/selftest_compare.sh
+      - name: Golden outputs (three short runs of core/src against core/regression/golden/)
+        # md5 sums hold for the toolchain in golden/MANIFEST.txt (made on Ubuntu 26.04: g++ 15.2, CalculiX 2.21,
+        # gmsh 4.15.2); on another one run_golden.sh names the toolchain difference next to any mismatch
+        # this image builds for x86-64-v3 by default; core/build.sh keeps the results equal (core/regression/README.md, "Machines")
+        run: |
+          sudo apt-get install -y calculix-ccx time
+          core/regression/run_golden.sh "$PWD" "$RUNNER_TEMP/golden"

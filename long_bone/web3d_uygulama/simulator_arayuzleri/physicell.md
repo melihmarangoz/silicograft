@@ -1,6 +1,6 @@
 # PhysiCell + PhysiCell Studio: hands-on notes
 
-Tested 2026-11-07 in a throwaway Linux container (Ubuntu 26.04, Python 3.14, software OpenGL): PhysiCell 1.14.2 with `interaction-sample` (7 cell types, "stem" transforms into "differentiated"), Studio `main` with PyQt5 5.15.11, VTK 9.7.2. All of it was seen in the running GUI (twice, the first lease was lost in a local crash) unless marked *(not verified)*.
+Tested 2026-11-07 in a throwaway Linux container (Ubuntu 26.04, Python 3.14, software OpenGL): PhysiCell 1.14.2 with `interaction-sample` (7 cell types, "stem" transforms into "differentiated"), Studio `main` with PyQt5 5.15.11, VTK 9.7.2. All of it was seen in the running GUI unless marked *(not verified)*.
 
 ## What it is, how the GUI is organised
 PhysiCell is a C++ agent-based framework without a GUI. Studio is a PyQt5 desktop app that edits the model XML, runs the compiled executable and plots its output. One window: menu bar (Studio, File, View, Action, Help) and a tab bar **Config Basics, Microenvironment, Cell Types, User Params, Rules, ICs, Run, Plot**. Cell Types has a type list on the left and ten phenotype sub-tabs (Cycle, Death, Mechanics, Motility, Secretion, Interactions, ...). Every field shows its unit.
@@ -10,7 +10,7 @@ PhysiCell is a C++ agent-based framework without a GUI. Studio is a PyQt5 deskto
 - **View → Plot options:** cell edge/fill/nucleus, neighbour/attachment graph lines, voxel grid, 1:1 aspect, ROI zoom typed as centre + radius, "Save snap.csv", PNG per frame *(PNG not verified)*.
 - **Population plot:** counts per cell type over time, one click, popup.
 - **Make Movie:** replays every frame on the canvas, then ffmpeg encodes it (20 frames gave a 2 s, 1280x960 mp4 at 10 fps).
-- **3D (start with `-3`, VTK):** spheres coloured by a scalar, mouse rotation (keys j/t/r), XY/YZ/XZ substrate slices, isosurface, clipping planes with flip, axes, sphere resolution. It crashed on VTK 9.7 (`AddActor2D` removed) until I patched that call in the lease. With this 2D model the slices showed only faint lines *(slices on a real 3D model not verified)*.
+- **3D (start with `-3`, VTK):** spheres coloured by a scalar, mouse rotation (keys j/t/r), XY/YZ/XZ substrate slices, isosurface, clipping planes with flip, axes, sphere resolution. It crashed on VTK 9.7 (`AddActor2D` removed) until I patched that call. With this 2D model the slices showed only faint lines *(slices on a real 3D model not verified)*.
 
 ## Interaction, analysis, editing workflow
 No cell picking: clicking a cell did nothing, and the mouse wheel does not zoom the 2D plot. Analysis is only the population plot and colour-by-variable. Workflow: edit tabs → Run (console streams in, Cancel stops it) → Plot. **Rules** builds signal→behaviour Hill rules and plots the response curve. **ICs** places cells per type by shape (disk/annulus, box, ring, point) with a preview and saves `cells.csv`.

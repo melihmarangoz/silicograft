@@ -129,7 +129,7 @@ export default {
 ## Reuse (read-only sources)
 
 - `site/assets/stages/` and `long_bone/araclar/site_stages.py`: the colours, the thresholds, the decision-plane axes.
-- From the cell-viewer session, branch `hucre-gorunumu` in `~/mechanobio-hucre` (read-only; copy what you use into `film/assets/js/vendor/` with a header naming the branch and commit):
+- From the cell viewer (read-only; copy what you use into `film/assets/js/vendor/` with a header naming the source):
   - `long_bone/web3d_uygulama/hucre/hucre_geometri.js`: procedural MSC, fibroblast, chondrocyte, osteoblast and osteocyte meshes, in micrometres.
   - the `sekilDegistir` and `kenarParlamasi` shaders, `baglamOlustur`, and the MarchingCubes isosurfaces in `long_bone/web3d_uygulama/hucre3b.html`.
 
@@ -174,7 +174,7 @@ The owner's verdict on `renders/draft.mp4`: the pipeline works, but the film doe
 ## P2-1 Horizontal frame
 The bone lies HORIZONTAL in the 16:9 frame in every shot: proximal end to screen LEFT, distal to the RIGHT, plate on TOP. Implement it in the camera director as a camera roll after `lookAt` (default roll so that scene +y maps to screen left and scene +z, the plate side, to screen top in a view from -x; a key may override with `roll` in degrees, interpolated like fov). Scene coordinates and the data stay as they are. All camera keys are re-planned for the horizontal frame. The hero fills at least 40 % of the frame HEIGHT and 60 % of the frame WIDTH in every shot; no frame is mostly empty ground.
 
-## P2-2 Colour (the owner: "renkli olsun, simülasyondaki gibi")
+## P2-2 Colour (the owner asked for colour, as in the simulation)
 Use the run viewer's tissue palette (`long_bone/web3d_uygulama/kallus3b.html`), which the owner knows:
 
 | What | Pass 1 | Pass 2 |
@@ -231,7 +231,7 @@ Same QA frames as above. In addition, every QA frame must show at least three di
 
 The owner watched `renders/draft2.mp4`. Two requests:
 
-1. **A cell-level tour.** The owner liked the cell viewer of the sister branch (`~/mechanobio-hucre`, branch `hucre-gorunumu`, `long_bone/web3d_uygulama/hucre3b.html`, documented in `HUCRE3B.md` there). Zoomed in, it shows every cell agent as a realistic cell (MSC, fibroblast, chondrocyte, osteoblast, osteocyte), matrix isosurfaces (bone, cartilage, fibrous), fibrin threads in the empty clot, intact cortex and plate, and inferred migration, division and differentiation between days. Pass 2's b2 close-up (amber streaks in bokeh) "looks strange" next to it.
+1. **A cell-level tour.** The owner liked the cell viewer (`long_bone/web3d_uygulama/hucre3b.html`, documented in `HUCRE3B.md`). Zoomed in, it shows every cell agent as a realistic cell (MSC, fibroblast, chondrocyte, osteoblast, osteocyte), matrix isosurfaces (bone, cartilage, fibrous), fibrin threads in the empty clot, intact cortex and plate, and inferred migration, division and differentiation between days. Pass 2's b2 close-up (amber streaks in bokeh) "looks strange" next to it.
    - The film dives from the macro scene into three of the viewer's regions, one after another, while the days run. Each region is entered and left through the macro scene ("from inside to outside"), so each dive is a zoom from tissue to cells and back. Pass 3 replaces the b2 close-up with this.
 2. **The opening starts close** (owner's choice): the gap and both bone ends fill the frame; 3-4 of the six screws may sit outside the frame.
 
@@ -261,7 +261,7 @@ Website stages become seven: 1 b1, 2 b2, 3 b3+c2 ("Each cell lays down tissue"),
 - **Light inside the slab:** the macro key/rim/fill rig plus the viewer's rim term; shadows may be off inside a slab if they cost too much. Depth of field only at the closest moment of each stop (focus on the cell layer), as in pass 2's b2.
 - **No text, no labels, no scale bars** (the website names the regions and cell types beside the frames).
 
-## P3-3 Pass-2 leftovers to fix (from REVIEW2.md)
+## P3-3 Pass-2 leftovers to fix
 
 - b1: open CLOSE (the gap and both bone ends fill the frame); the load arrows must still read (they may enter the frame as the camera pulls back slightly, or b1 shows them in a brief wider move at 2-4 s); at 5 s, QA wants the arrows or at least their tails visible.
 - 4.0-4.6 s half-cut sweep: the plate's top face lingers as a flap and the screws show as whole cylinders for 18 frames: fix the clipping so the sweep reads as one clean cut.
@@ -282,8 +282,7 @@ they disagree.** The 52 s timeline, the day track and every boundary key stay as
 
 ## P4-1 Labels: the one exception to "no text"
 
-The owner: "orada gözüken hücre tipleri neler onları da göstersin bi çizgi ile ismi yazsın
-ingilizce" (show which cell types are visible there, each with a line and its name in English).
+The owner asked to show which cell types are visible there, each with a line and its name in English.
 This overrides "No text in the film" (LOOK) and the BANNED "text, labels" line, for these
 labels only.
 

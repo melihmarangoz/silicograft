@@ -2,7 +2,7 @@
 # Re-run the three viewer runs (seed 12345) with a full-resolution lattice saved EVERY day,
 # so that each cell agent can be drawn individually (cell-level viewer, hucre3b).
 # Each daily lattice_N.raw (52 MB) is compressed to lattice_N.raw.zst as soon as the next one appears.
-# Usage (in the lease): araclar/gunluk_kosu.sh   -> status in ~/kosular_gunluk/durum.txt
+# Usage: araclar/gunluk_kosu.sh   -> status in ~/kosular_gunluk/durum.txt
 P=~/mechanobio; K=~/kosular_gunluk; D=$K/durum.txt
 mkdir -p $K
 sikistir() {  # $1 = run folder; compress every lattice file except the most recently written one

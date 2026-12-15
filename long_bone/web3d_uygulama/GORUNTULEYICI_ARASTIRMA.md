@@ -98,6 +98,6 @@ The survey read the page before the one-screen redesign. Of the ranked list:
 | Linked selection both ways (cell <-> chart, brushing) | open |
 | Clip-plane slider inside the slab | open |
 | Side-by-side runs with synced day and camera | open |
-| URL state | open; on a Claude artifact only a plain `#name` reaches the page, so full state links need the website |
+| URL state | open; on the hosted page only a plain `#name` reaches the page, so full state links need the website |
 | PNG/video export | open; artifacts block page-started downloads, so this needs the website |
 | Local mechanical stimulus and cell age in the inspector | needs new data: the daily lattices hold only cell codes |

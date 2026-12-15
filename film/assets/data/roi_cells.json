@@ -2,7 +2,7 @@
  "generator": "long_bone/araclar/film_export_roi.py",
  "created": "2026-11-07 13:07:10",
  "endianness": "little",
- "run": "/home/melihmar/mechanobio_calculix/gunluk_2026-11-07/bagsiz_orijinal_t12345",
+ "run": "gunluk_2026-11-07/bagsiz_orijinal_t12345",
  "purpose": "b2 close-up of the film (film/SPEC.md): one drawn cell per occupied lattice site",
  "file": "roi_cells.bin",
  "arrays": {

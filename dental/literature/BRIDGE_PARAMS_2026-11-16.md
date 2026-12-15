@@ -5,16 +5,14 @@
 Prepared 2026-11-16 for the SilicoGraft dental finite-element model of a 7-unit zirconia bridge in the lower anterior jaw: abutments 34, 31, 41, 42, 43; pontics 33 and 32 over two healing extraction sockets (32 empty, 33 grafted). It answers nine questions about loads, duty cycle, PDL, materials, physiological limits, abutment adequacy, connectors, ovate pontics and clot stiffness. It builds on `SOCKET_PARAMS_2026-11-16.md` and `HUMAN_SOCKET_PARAMS_2026-11-16.md` and does not repeat them.
 
 **Method.**
-* The existing corpus was checked first. `15_Dental_Implant_BTCP/literature/corpus_review/PARAMETERS_EXTRACTED.tsv` holds almost no mechanics (3 `bone_mechanics` rows, all CT numbers). `parameters.csv` in this folder already has cortical/trabecular/granulation moduli and posterior chewing forces (Richter 1995, Morneburg 2002); these are reused, not repeated.
-* New search: Histamin-Paper-Search on phoenix lease `77sz` (released), project `~/Histamin-Paper-Search/runs/bridge_2026-11-16/`. 18 PubMed, 6 Europe PMC and 12 OpenAlex queries plus one PMID list of classic papers gave 3,463 records; 108 candidates were picked by hand, full-text routes tried in open-access-first order. 18 open full texts came through the scanner.
-* Camoufox (headed, lease display) for papers the scanner could not fetch: 6 more PDFs (J-STAGE x5, KoreaScience x1). Two Angle Orthodontist downloads returned the journal's front matter instead of the article (Hohmann 2007, Keilig/Angle 2011) and were rejected after an identity check (kept under `camoufox/rejected/` in the run folder). Wiley (even open-access `pdfdirect`), SAGE, Taylor & Francis, ScienceDirect ("Are you a robot" page) and ZORA (request-a-copy only) gave nothing. No logins, no Sci-Hub, no Parallel Search. PubMed metadata (abstracts, DOIs) came through the PubMed connector.
-* Full texts: `15_Dental_Implant_BTCP/literature/fulltext/bridge_2026-11-16/` with `INDEX.tsv` (24 papers, 31 files).
+* The existing corpus was checked first. `corpus_review/PARAMETERS_EXTRACTED.tsv` holds almost no mechanics (3 `bone_mechanics` rows, all CT numbers). `parameters.csv` in this folder already has cortical/trabecular/granulation moduli and posterior chewing forces (Richter 1995, Morneburg 2002); these are reused, not repeated.
+* New search: 18 PubMed, 6 Europe PMC and 12 OpenAlex queries plus one PMID list of classic papers gave 3,463 records; 108 candidates were picked by hand and 24 open full texts were read. Ten of the searches were capped, and 4,184 further records were not reviewed. Paper texts are not in this repository.
 
 **Labels.**
 * "Full text": number read in the paper (page/table given).
 * "Abstract": only the abstract was read.
 * "Secondary": quoted by another paper that I read; the original was not read.
-* "Unverified": a widely quoted value I could not trace to a read source in this session. Treat as provisional.
+* "Unverified": a widely quoted value I could not trace to a read source. Treat as provisional.
 * DERIVED: computed here; formula given. ASSUMPTION: no source, my proposal.
 
 ---
@@ -320,8 +318,8 @@ Jepsen 1963 (doi:10.3109/00016356309019777): Taylor & Francis page, full text no
 | 10.1016/j.dental.2005.12.008 | Studart 2007 | Connector diameters for a 20-year fatigue life |
 | 10.1111/j.1365-2842.2007.01770.x | Larsson 2007 | Fracture loads by connector diameter (4-unit) |
 | 10.1111/j.1365-2842.2012.02311.x | Schmitter 2012, long-span zirconia 5 y | Connector sizes and failures of anterior long spans |
-| 10.2319/060806-234 | Hohmann 2007 | Derivation of the 4.7 kPa threshold (the download was the journal's front matter) |
-| 10.2319/060710-311.1 | Angle Orthod 2011 PDL modulus | Bilinear PDL fit details (wrong document downloaded) |
+| 10.2319/060806-234 | Hohmann 2007 | Derivation of the 4.7 kPa threshold (not read) |
+| 10.2319/060710-311.1 | Angle Orthod 2011 PDL modulus | Bilinear PDL fit details (not read) |
 | 10.1002/ar.a.10119 | Frost 2003 | Mechanostat numbers |
 | 10.1016/j.jbiomech.2011.08.004 | Al Nazer 2012 | Measured human alveolar bone strains |
 | 10.1006/jhev.1997.0164 | Daegling & Hylander 1997 | Primate alveolar strain magnitudes |
@@ -329,15 +327,8 @@ Jepsen 1963 (doi:10.3109/00016356309019777): Taylor & Francis page, full text no
 | 10.1016/s0022-3913(99)70146-0; PMID 10218048 | Dylina 1999; Spear 1999 | Ovate pontic depth into the socket |
 | 10.11607/prd.3496; 10.11607/prd.5352 | Bakshi 2018; Song 2022 | Pontic depth and seating protocol |
 | 10.1016/j.prosdent.2006.08.009 | Orsini 2006 | Histology of healing under ovate pontics |
-| 10.1177/154411130301400103 | Kinney 2003 | Dentin elastic constants (free on SAGE, but the PDF did not download) |
+| 10.1177/154411130301400103 | Kinney 2003 | Dentin elastic constants (not read) |
 | 10.1016/j.actbio.2008.02.030 | Leong & Morgan 2008 | Full granulation-tissue data (PMC author manuscript; abstract used) |
 | 10.1016/j.thromres.2013.11.001 | Mfoumou 2014 | Clot stiffness time course |
-| 10.1016/j.prosdent.2022.01.020 | Canine guidance FE, JPD 2022 | Canine load magnitudes (ScienceDirect robot check) |
+| 10.1016/j.prosdent.2022.01.020 | Canine guidance FE, JPD 2022 | Canine load magnitudes |
 | 10.1043/0003-3219(2004)074<0003:auobpa>2.0.co;2 | Frost 2004, Angle Orthod | Mechanostat for clinicians (DOI does not resolve) |
-
----
-
-## 12. Files
-
-* Full texts: `~/Projects/claude çalışma/15_Dental_Implant_BTCP/literature/fulltext/bridge_2026-11-16/` (`INDEX.tsv`: file, DOI, title, how obtained, decision).
-* Scanner project: `~/Histamin-Paper-Search/runs/bridge_2026-11-16/` (queries, candidates, `decisions.tsv`, `CHECKPOINT.md` with notes, `camoufox/` with the fetch script, logs and rejected PDFs). The archive pulled from the lease matched its sha256 (41ec0735…c563) before the lease was released. `research_complete` is false: 10 OpenAlex/PubMed searches were capped and the 4,184 unscoped records were not reviewed.

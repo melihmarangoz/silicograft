@@ -5,7 +5,7 @@ Copyright 2026 Melih Marangoz. Part of SilicoGraft; GNU AGPL-3.0 (see LICENSE).
 Usage: python3 run_sets.py --build BUILD_DIR --sets SETS.csv --out RUNS_DIR [--jobs 15]
 
 BUILD_DIR is a folder made by prepare_run.sh (binary + mesh files). SETS.csv has a column "name", a column
-"seed" and one column per runtime parameter (see struct Params in src/header.h); empty cells keep the default.
+"seed" and one column per runtime parameter (see core/PARAMETERS.md); empty cells keep the default.
 Each set gets RUNS_DIR/<name> with links to the build files and its own params.txt. Sets whose folder already
 holds a finished run are skipped. CalculiX is pinned to one thread per run (run.sh, SG_CCX_THREADS).
 """

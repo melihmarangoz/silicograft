@@ -108,7 +108,7 @@ Open full text (PMC4710785) checked.
 * Sweep: load magnitude 50/100/200 N, axial and oblique, combined with immediate (day 1-3), early (day 42) and conventional (day 90) loading.
 * Outputs: bone fraction in the gap, BIC within the gap height, fibrous fraction, residual graft and mean modulus in the gap at 3 and 6 months.
 
-### 2.7 Full texts worth retrieving (institutional access, e.g. the `vetis-proxy` skill)
+### 2.7 Full texts worth retrieving (institutional access)
 
 Priority order:
 1. [hong2014]: %NB, %RB and %FCT time course of β-TCP in dog sockets.
@@ -244,7 +244,7 @@ The full table with ranges and notes is in `parameters.csv`. Confidence: H = hig
 
 ## 6. Recommended baseline parameter set
 
-Keep everything that `mechanobio_bone_2` already validated: lattice 100 µm, 1 iteration = 1 day, FE every 3 days, rule of mixtures, 10-day averaging and the Claes & Heigele rule. Change only what the dental case requires.
+Keep everything that `mechanobio_bone_2` already uses: lattice 100 µm, 1 iteration = 1 day, FE every 3 days, rule of mixtures, 10-day averaging and the Claes & Heigele rule. Change only what the dental case requires.
 
 **Geometry (human baseline).**
 * Posterior mandible segment with a premolar-type socket; buccal cortex 1.2 mm, lingual cortex 1.9 mm [katranji2007]; trabecular core.
@@ -327,7 +327,7 @@ Keep everything that `mechanobio_bone_2` already validated: lattice 100 µm, 1 i
 1. The first 3D agent-based + FE model of an **immediate implant in a fresh extraction socket** with a **granular, resorbing β-TCP graft** resolved at granule scale (≥ 0.5 mm granules on a 100 µm lattice).
 2. A direct test of the **mechanical-stabilizer versus biological-delay trade-off** of the graft under immediate load. The result is a map of the "safe immediate-loading window" over load magnitude (50-200 N), timing (ITI Types 1A, 1B, 1C), gap width and graft properties (granule size, porosity, resorption rate).
 3. **Validation against canine immediate-implant histology** with an internal graft-vs-empty contrast [boix2004], checks against empty-socket time courses [mainetti2016; cardaropoli2003] and β-TCP kinetics [hong2014; jensen2006], and **clinical trend checks** [daif2013; elsheikh2023; salem2026].
-4. Transfer of a validated long-bone model (`mechanobio_bone_2`, [periermetz2022]) to a small, well-vascularized dental defect without the 15-day latency. This shows which biological assumptions must change, in the spirit of [amor2009].
+4. Transfer of an existing long-bone model (`mechanobio_bone_2`, [periermetz2022]) to a small, well-vascularized dental defect without the 15-day latency. This shows which biological assumptions must change, in the spirit of [amor2009].
 
 **Target journals** (in order):
 1. **Biomechanics and Modeling in Mechanobiology**: the natural home for the Checa-group model family and validation-type computational studies.
@@ -341,5 +341,5 @@ Keep everything that `mechanobio_bone_2` already validated: lattice 100 µm, 1 i
 ## 10. Notes on method and limits of this report
 
 * Databases: PubMed (E-utilities and the PubMed tool), Europe PMC REST (search, fullTextXML), NCBI efetch (PMC), Crossref REST, web search for leads. Open full texts read: [boix2004], [elsheikh2023], [salem2026], [irandoust2020], [periermetz2020], [li2020], [kung2020], [shi2024], [moore2014], [ahamed2025], [nayak2025]. Everything else is abstract-level.
-* Leads from the brief that were confirmed to exist: Prendergast & Huiskes, Geris, Isaksson, Ambard & Swider, Vanegas-Acosta, Chou & Müftü, Boccaccio, Checa & Prendergast, Bailón-Plaza & van der Meulen, Moore, Carlier. [isaksson2008] and [checa2011] are the original sources of the cell rates; they are used here through the [periermetz2020] table. No specific Mukherjee/Gupta dental-implant healing model was found; their work found by the searches is acetabular or periprosthetic, so it was not included.
+* Leads that were confirmed to exist: Prendergast & Huiskes, Geris, Isaksson, Ambard & Swider, Vanegas-Acosta, Chou & Müftü, Boccaccio, Checa & Prendergast, Bailón-Plaza & van der Meulen, Moore, Carlier. [isaksson2008] and [checa2011] are the original sources of the cell rates; they are used here through the [periermetz2020] table. No specific Mukherjee/Gupta dental-implant healing model was found; their work found by the searches is acetabular or periprosthetic, so it was not included.
 * The reference list (70 entries) is larger than the 25-45 target because the scope update added reference-study, socket-geometry and loading items. The ★ items (about 15) are the core set.
