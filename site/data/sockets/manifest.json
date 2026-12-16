@@ -1,0 +1,1031 @@
+{
+ "format": "sg-site",
+ "version": 3,
+ "dataset": "sockets",
+ "title": "Two human tooth sockets",
+ "model": {
+  "code_commit": "d5ba962",
+  "registry_version": "v0009",
+  "calculix_version": "2.21",
+  "threads": 1,
+  "rules": "v0009",
+  "rule_set": "v0009 human beta-TCP medians, crest band off (bb_crest_d 0)",
+  "preset_sha256": "090255b104e79dd23e8a1fe222713e9dcb5bc73531f5625fdded7dc28725920d",
+  "time_scale": 2.080589
+ },
+ "frame": {
+  "axes": "x = patient left, y = superior, z = anterior; origin = centroid of the mandible surface, mm",
+  "frontal_plane": "x = 0",
+  "sagittal_plane": "y = 0"
+ },
+ "codes": {
+  "0": "empty",
+  "1": "stem cell",
+  "2": "woven bone",
+  "3": "lamellar bone",
+  "4": "cartilage",
+  "5": "fibrous tissue",
+  "6": "marrow",
+  "7": "graft granule",
+  "8": "native bone",
+  "9": "metal (plate, implant)",
+  "255": "outside"
+ },
+ "days": [
+  0,
+  6.2418,
+  14.5641,
+  20.8059,
+  27.0477,
+  35.37,
+  41.6118,
+  49.9341,
+  56.1759,
+  62.4177,
+  70.74,
+  76.9818,
+  83.2236,
+  91.5459,
+  97.7877,
+  104.0294,
+  112.3518,
+  118.5936,
+  126.9159,
+  133.1577,
+  139.3995,
+  147.7218,
+  153.9636,
+  160.2054,
+  168.5277,
+  174.7695,
+  181.0112
+ ],
+ "voxel_rule": {
+  "block_sites": 2,
+  "tie_order": [
+   2,
+   3,
+   7,
+   1,
+   5,
+   4
+  ],
+  "text": "Each voxel holds 2 x 2 x 2 lattice sites (0.2 mm). Inside the socket if at least 4 of its 8 sites are socket sites. Then it is drawn if at least 40 % of its socket sites hold a cell or graft, as the most frequent such code, ties to woven bone > lamellar bone > graft > stem cell > fibrous > cartilage; else marrow (6) if at least half of its socket sites are marrow, else empty (0). Not inside: metal (9) if at least 4 sites are implant, else 255."
+ },
+ "grids": [
+  {
+   "id": "baseline_s32",
+   "run": "baseline",
+   "socket": "32",
+   "file": "grid/baseline_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "baseline_s33",
+   "run": "baseline",
+   "socket": "33",
+   "file": "grid/baseline_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  },
+  {
+   "id": "swapped_s32",
+   "run": "swapped",
+   "socket": "32",
+   "file": "grid/swapped_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "swapped_s33",
+   "run": "swapped",
+   "socket": "33",
+   "file": "grid/swapped_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  },
+  {
+   "id": "ovate05_s32",
+   "run": "ovate05",
+   "socket": "32",
+   "file": "grid/ovate05_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "ovate05_s33",
+   "run": "ovate05",
+   "socket": "33",
+   "file": "grid/ovate05_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  },
+  {
+   "id": "ovate05_swapped_s32",
+   "run": "ovate05_swapped",
+   "socket": "32",
+   "file": "grid/ovate05_swapped_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "ovate05_swapped_s33",
+   "run": "ovate05_swapped",
+   "socket": "33",
+   "file": "grid/ovate05_swapped_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  },
+  {
+   "id": "ovate10_s32",
+   "run": "ovate10",
+   "socket": "32",
+   "file": "grid/ovate10_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "ovate10_s33",
+   "run": "ovate10",
+   "socket": "33",
+   "file": "grid/ovate10_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  },
+  {
+   "id": "ovate10_swapped_s32",
+   "run": "ovate10_swapped",
+   "socket": "32",
+   "file": "grid/ovate10_swapped_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "ovate10_swapped_s33",
+   "run": "ovate10_swapped",
+   "socket": "33",
+   "file": "grid/ovate10_swapped_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  },
+  {
+   "id": "implants_unloaded_s32",
+   "run": "implants_unloaded",
+   "socket": "32",
+   "file": "grid/implants_unloaded_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "implants_unloaded_s33",
+   "run": "implants_unloaded",
+   "socket": "33",
+   "file": "grid/implants_unloaded_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  },
+  {
+   "id": "both_empty_s32",
+   "run": "both_empty",
+   "socket": "32",
+   "file": "grid/both_empty_s32.u8.gz",
+   "dims": [
+    22,
+    32,
+    41
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    4.5164,
+    -0.3089,
+    20.5491
+   ],
+   "frames": 27,
+   "raw_bytes": 779328
+  },
+  {
+   "id": "both_empty_s33",
+   "run": "both_empty",
+   "socket": "33",
+   "file": "grid/both_empty_s33.u8.gz",
+   "dims": [
+    28,
+    62,
+    58
+   ],
+   "voxel_mm": 0.2,
+   "origin_mm": [
+    9.3164,
+    -6.1089,
+    14.9491
+   ],
+   "frames": 27,
+   "raw_bytes": 2718576
+  }
+ ],
+ "slabs": [],
+ "runs": [
+  {
+   "id": "baseline",
+   "label": "Socket 32 empty, socket 33 with beta-TCP granules, no bite load",
+   "arm": "v0009",
+   "role": "main",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f",
+    "2": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f",
+    "3": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f"
+   },
+   "grids": {
+    "32": "baseline_s32",
+    "33": "baseline_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "empty",
+    "33": "beta-TCP"
+   },
+   "label_tr": "32 bo\u015f, 33 \u03b2-TCP gran\u00fclleriyle dolu, \u0131s\u0131rma y\u00fck\u00fc yok",
+   "loading": "none",
+   "loading_tr": "yok"
+  },
+  {
+   "id": "swapped",
+   "label": "Socket 32 with beta-TCP granules, socket 33 empty, no bite load",
+   "arm": "v0009",
+   "role": "comparison",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f",
+    "2": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f",
+    "3": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f"
+   },
+   "grids": {
+    "32": "swapped_s32",
+    "33": "swapped_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "beta-TCP",
+    "33": "empty"
+   },
+   "label_tr": "32 \u03b2-TCP gran\u00fclleriyle dolu, 33 bo\u015f, \u0131s\u0131rma y\u00fck\u00fc yok",
+   "loading": "none",
+   "loading_tr": "yok"
+  },
+  {
+   "id": "natural_teeth",
+   "label": "Socket 32 empty, socket 33 with beta-TCP granules, bite load through the natural neighbouring teeth",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": "baseline",
+   "params_full_sha256": {
+    "1": "690f8c29208cc062e4b4ea33cf85ccd5117fef545acf1f88fc95c24db9b03abc"
+   },
+   "grids": {
+    "32": "baseline_s32",
+    "33": "baseline_s33"
+   },
+   "slab": null,
+   "series": false,
+   "arms": {
+    "32": "empty",
+    "33": "beta-TCP"
+   },
+   "label_tr": "32 bo\u015f, 33 \u03b2-TCP gran\u00fclleriyle dolu, \u0131s\u0131rma y\u00fck\u00fc do\u011fal kom\u015fu di\u015flerden",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 43 (25 N), chewing on 34 (120 N)",
+   "loading_tr": "her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N)",
+   "note": "Run with seed 1. Every lattice equals the unloaded run with seed 1, so this run shows that run's curves.",
+   "note_tr": "1 numaral\u0131 tohumla yap\u0131ld\u0131. B\u00fct\u00fcn kay\u0131tlar ayn\u0131 tohumlu y\u00fcks\u00fcz sim\u00fclasyonla birebir ayn\u0131, bu y\u00fczden onun e\u011frileri g\u00f6sterilir."
+  },
+  {
+   "id": "natural_teeth_swapped",
+   "label": "Socket 32 with beta-TCP granules, socket 33 empty, bite load through the natural neighbouring teeth",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": "swapped",
+   "params_full_sha256": {
+    "1": "690f8c29208cc062e4b4ea33cf85ccd5117fef545acf1f88fc95c24db9b03abc"
+   },
+   "grids": {
+    "32": "swapped_s32",
+    "33": "swapped_s33"
+   },
+   "slab": null,
+   "series": false,
+   "arms": {
+    "32": "beta-TCP",
+    "33": "empty"
+   },
+   "label_tr": "32 \u03b2-TCP gran\u00fclleriyle dolu, 33 bo\u015f, \u0131s\u0131rma y\u00fck\u00fc do\u011fal kom\u015fu di\u015flerden",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 43 (25 N), chewing on 34 (120 N)",
+   "loading_tr": "her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N)",
+   "note": "Run with seed 1. Every lattice equals the unloaded run with seed 1, so this run shows that run's curves.",
+   "note_tr": "1 numaral\u0131 tohumla yap\u0131ld\u0131. B\u00fct\u00fcn kay\u0131tlar ayn\u0131 tohumlu y\u00fcks\u00fcz sim\u00fclasyonla birebir ayn\u0131, bu y\u00fczden onun e\u011frileri g\u00f6sterilir."
+  },
+  {
+   "id": "bridge",
+   "label": "Socket 32 empty, socket 33 with beta-TCP granules, bite load through a bridge that does not touch the sockets",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": "baseline",
+   "params_full_sha256": {
+    "1": "7520b81ad281c4ae145a5975da44c419d3db2a2d0fc7a25de840be052822d9ed"
+   },
+   "grids": {
+    "32": "baseline_s32",
+    "33": "baseline_s33"
+   },
+   "slab": null,
+   "series": false,
+   "arms": {
+    "32": "empty",
+    "33": "beta-TCP"
+   },
+   "label_tr": "32 bo\u015f, 33 \u03b2-TCP gran\u00fclleriyle dolu, \u0131s\u0131rma y\u00fck\u00fc yuvalara de\u011fmeyen k\u00f6pr\u00fcden",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 33 and 43 (25 N), chewing on 34 (120 N), carried by the bridge",
+   "loading_tr": "k\u00f6pr\u00fcn\u00fcn ta\u015f\u0131d\u0131\u011f\u0131 y\u00fckler: her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 33 ve 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N)",
+   "note": "Run with seed 1. Every lattice equals the unloaded run with seed 1, so this run shows that run's curves.",
+   "note_tr": "1 numaral\u0131 tohumla yap\u0131ld\u0131. B\u00fct\u00fcn kay\u0131tlar ayn\u0131 tohumlu y\u00fcks\u00fcz sim\u00fclasyonla birebir ayn\u0131, bu y\u00fczden onun e\u011frileri g\u00f6sterilir."
+  },
+  {
+   "id": "bridge_swapped",
+   "label": "Socket 32 with beta-TCP granules, socket 33 empty, bite load through a bridge that does not touch the sockets",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": "swapped",
+   "params_full_sha256": {
+    "1": "7520b81ad281c4ae145a5975da44c419d3db2a2d0fc7a25de840be052822d9ed"
+   },
+   "grids": {
+    "32": "swapped_s32",
+    "33": "swapped_s33"
+   },
+   "slab": null,
+   "series": false,
+   "arms": {
+    "32": "beta-TCP",
+    "33": "empty"
+   },
+   "label_tr": "32 \u03b2-TCP gran\u00fclleriyle dolu, 33 bo\u015f, \u0131s\u0131rma y\u00fck\u00fc yuvalara de\u011fmeyen k\u00f6pr\u00fcden",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 33 and 43 (25 N), chewing on 34 (120 N), carried by the bridge",
+   "loading_tr": "k\u00f6pr\u00fcn\u00fcn ta\u015f\u0131d\u0131\u011f\u0131 y\u00fckler: her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 33 ve 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N)",
+   "note": "Run with seed 1. Every lattice equals the unloaded run with seed 1, so this run shows that run's curves.",
+   "note_tr": "1 numaral\u0131 tohumla yap\u0131ld\u0131. B\u00fct\u00fcn kay\u0131tlar ayn\u0131 tohumlu y\u00fcks\u00fcz sim\u00fclasyonla birebir ayn\u0131, bu y\u00fczden onun e\u011frileri g\u00f6sterilir."
+  },
+  {
+   "id": "ovate05",
+   "label": "Socket 32 empty, socket 33 with beta-TCP granules, bridge pontics pressed 0.5 mm into both sockets",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "3745c540113e35a937325ee1d57352511568627f8a9a529c328b9956f4564575"
+   },
+   "grids": {
+    "32": "ovate05_s32",
+    "33": "ovate05_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "empty",
+    "33": "beta-TCP"
+   },
+   "label_tr": "32 bo\u015f, 33 \u03b2-TCP gran\u00fclleriyle dolu, k\u00f6pr\u00fc g\u00f6vdeleri iki yuvaya 0,5 mm bast\u0131r\u0131lm\u0131\u015f",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 33 and 43 (25 N), chewing on 34 (120 N), carried by the bridge; both pontics pressed 0.5 mm into the socket tissue all the time",
+   "loading_tr": "k\u00f6pr\u00fcn\u00fcn ta\u015f\u0131d\u0131\u011f\u0131 y\u00fckler: her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 33 ve 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N); k\u00f6pr\u00fc g\u00f6vdeleri s\u00fcrekli 0,5 mm bast\u0131r\u0131lm\u0131\u015f",
+   "clinical": false,
+   "note": "A test of constant pressure on the tissue, not a clinical case.",
+   "note_tr": "Dokuya s\u00fcrekli bas\u0131n\u00e7 uygulanan bir deneme, klinik bir durum de\u011fil."
+  },
+  {
+   "id": "ovate05_swapped",
+   "label": "Socket 32 with beta-TCP granules, socket 33 empty, bridge pontics pressed 0.5 mm into both sockets",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "3745c540113e35a937325ee1d57352511568627f8a9a529c328b9956f4564575"
+   },
+   "grids": {
+    "32": "ovate05_swapped_s32",
+    "33": "ovate05_swapped_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "beta-TCP",
+    "33": "empty"
+   },
+   "label_tr": "32 \u03b2-TCP gran\u00fclleriyle dolu, 33 bo\u015f, k\u00f6pr\u00fc g\u00f6vdeleri iki yuvaya 0,5 mm bast\u0131r\u0131lm\u0131\u015f",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 33 and 43 (25 N), chewing on 34 (120 N), carried by the bridge; both pontics pressed 0.5 mm into the socket tissue all the time",
+   "loading_tr": "k\u00f6pr\u00fcn\u00fcn ta\u015f\u0131d\u0131\u011f\u0131 y\u00fckler: her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 33 ve 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N); k\u00f6pr\u00fc g\u00f6vdeleri s\u00fcrekli 0,5 mm bast\u0131r\u0131lm\u0131\u015f",
+   "clinical": false,
+   "note": "A test of constant pressure on the tissue, not a clinical case.",
+   "note_tr": "Dokuya s\u00fcrekli bas\u0131n\u00e7 uygulanan bir deneme, klinik bir durum de\u011fil."
+  },
+  {
+   "id": "ovate10",
+   "label": "Socket 32 empty, socket 33 with beta-TCP granules, bridge pontics pressed 1 mm into both sockets",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "388132e4bd8dc6bcea876ec995f31e562e877af7f3d9269c21e21543621eaaa7"
+   },
+   "grids": {
+    "32": "ovate10_s32",
+    "33": "ovate10_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "empty",
+    "33": "beta-TCP"
+   },
+   "label_tr": "32 bo\u015f, 33 \u03b2-TCP gran\u00fclleriyle dolu, k\u00f6pr\u00fc g\u00f6vdeleri iki yuvaya 1 mm bast\u0131r\u0131lm\u0131\u015f",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 33 and 43 (25 N), chewing on 34 (120 N), carried by the bridge; both pontics pressed 1 mm into the socket tissue all the time",
+   "loading_tr": "k\u00f6pr\u00fcn\u00fcn ta\u015f\u0131d\u0131\u011f\u0131 y\u00fckler: her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 33 ve 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N); k\u00f6pr\u00fc g\u00f6vdeleri s\u00fcrekli 1 mm bast\u0131r\u0131lm\u0131\u015f",
+   "clinical": false,
+   "note": "A test of constant pressure on the tissue, not a clinical case.",
+   "note_tr": "Dokuya s\u00fcrekli bas\u0131n\u00e7 uygulanan bir deneme, klinik bir durum de\u011fil."
+  },
+  {
+   "id": "ovate10_swapped",
+   "label": "Socket 32 with beta-TCP granules, socket 33 empty, bridge pontics pressed 1 mm into both sockets",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "388132e4bd8dc6bcea876ec995f31e562e877af7f3d9269c21e21543621eaaa7"
+   },
+   "grids": {
+    "32": "ovate10_swapped_s32",
+    "33": "ovate10_swapped_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "beta-TCP",
+    "33": "empty"
+   },
+   "label_tr": "32 \u03b2-TCP gran\u00fclleriyle dolu, 33 bo\u015f, k\u00f6pr\u00fc g\u00f6vdeleri iki yuvaya 1 mm bast\u0131r\u0131lm\u0131\u015f",
+   "loading": "daily bite on 31 and 41 (25 N each), side load on 33 and 43 (25 N), chewing on 34 (120 N), carried by the bridge; both pontics pressed 1 mm into the socket tissue all the time",
+   "loading_tr": "k\u00f6pr\u00fcn\u00fcn ta\u015f\u0131d\u0131\u011f\u0131 y\u00fckler: her g\u00fcn 31 ve 41'de \u0131s\u0131rma (25'er N), 33 ve 43'te yan y\u00fck (25 N), 34'te \u00e7i\u011fneme (120 N); k\u00f6pr\u00fc g\u00f6vdeleri s\u00fcrekli 1 mm bast\u0131r\u0131lm\u0131\u015f",
+   "clinical": false,
+   "note": "A test of constant pressure on the tissue, not a clinical case.",
+   "note_tr": "Dokuya s\u00fcrekli bas\u0131n\u00e7 uygulanan bir deneme, klinik bir durum de\u011fil."
+  },
+  {
+   "id": "implants_unloaded",
+   "label": "Implants in sockets 32 (3.0 mm) and 33 (3.75 mm), beta-TCP granules around them, no bite load",
+   "arm": "v0009",
+   "role": "variant",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f",
+    "2": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f",
+    "3": "4c51332e08e90bf019fe8dfccd8c635444e6276ac836a6615d066647e2debb4f"
+   },
+   "grids": {
+    "32": "implants_unloaded_s32",
+    "33": "implants_unloaded_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "implant, beta-TCP gap",
+    "33": "implant, beta-TCP gap"
+   },
+   "label_tr": "32'de 3,0 mm, 33'te 3,75 mm \u00e7apl\u0131 implant, \u00e7evrelerinde \u03b2-TCP gran\u00fclleri, \u0131s\u0131rma y\u00fck\u00fc yok",
+   "loading": "none (implants under cover screws)",
+   "loading_tr": "yok (implantlar\u0131n \u00fcst\u00fc kapal\u0131)",
+   "implants": true
+  },
+  {
+   "id": "both_empty",
+   "label": "Both sockets empty, no bite load",
+   "arm": "v0009",
+   "role": "comparison",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "frame_seed": 1,
+   "time_scale": 2.080589,
+   "same_cells_as": null,
+   "params_full_sha256": {
+    "1": "955b19a9782b6342489a8eb992fad6488636c636230d37253ad66478a1378b31",
+    "2": "955b19a9782b6342489a8eb992fad6488636c636230d37253ad66478a1378b31",
+    "3": "955b19a9782b6342489a8eb992fad6488636c636230d37253ad66478a1378b31"
+   },
+   "grids": {
+    "32": "both_empty_s32",
+    "33": "both_empty_s33"
+   },
+   "slab": null,
+   "series": true,
+   "arms": {
+    "32": "empty",
+    "33": "empty"
+   },
+   "label_tr": "\u0130ki yuva da bo\u015f, \u0131s\u0131rma y\u00fck\u00fc yok",
+   "loading": "none",
+   "loading_tr": "yok"
+  }
+ ],
+ "static": {
+  "meshes": {
+   "mandible": "static/mandible.glb",
+   "teeth": "static/teeth.glb",
+   "bridge": "static/bridge.glb",
+   "bridge_ovate": "static/bridge_ovate.glb",
+   "implants": "static/implants.glb",
+   "crowns": "static/crowns.glb"
+  },
+  "surface_strain": {
+   "file": "static/mandible_strain.bin.gz",
+   "dtype": "float16",
+   "shape": [
+    17,
+    49979
+   ],
+   "order": "case-major (C order)",
+   "units": "microstrain",
+   "vertices": "the vertices of mandible.glb, in their order",
+   "quantity": "largest absolute principal strain of the nearest bone element of the jaw model, one load case per row",
+   "cases": [
+    {
+     "id": "bridge_canine33",
+     "model": "with the bridge",
+     "load": "canine guidance on unit 33 (left excursion), 25 N, 45 degrees lingual-apical"
+    },
+    {
+     "id": "bridge_canine43",
+     "model": "with the bridge",
+     "load": "canine guidance on 43 (right excursion), 25 N, 45 degrees lingual-apical"
+    },
+    {
+     "id": "bridge_chew34",
+     "model": "with the bridge",
+     "load": "chewing on 34, 120 N along its axis"
+    },
+    {
+     "id": "bridge_incisal",
+     "model": "with the bridge",
+     "load": "bite on 31 and 41, 25 N each, on the labial incisal third, 30 degrees lingual-apical to the tooth axis"
+    },
+    {
+     "id": "nobridge_canine43",
+     "model": "natural teeth, no bridge",
+     "load": "canine guidance on 43 (right excursion), 25 N, 45 degrees lingual-apical"
+    },
+    {
+     "id": "nobridge_chew34",
+     "model": "natural teeth, no bridge",
+     "load": "chewing on 34, 120 N along its axis"
+    },
+    {
+     "id": "nobridge_incisal",
+     "model": "natural teeth, no bridge",
+     "load": "bite on 31 and 41, 25 N each, on the labial incisal third, 30 degrees lingual-apical to the tooth axis"
+    },
+    {
+     "id": "implants_bridge_impl_incisal",
+     "model": "bridge on 34, 31, 41-43 and the implants in 32 and 33",
+     "load": "bite on 31 and 41, 25 N each, on the labial incisal third, 30 degrees lingual-apical to the tooth axis"
+    },
+    {
+     "id": "implants_bridge_impl_incisal32",
+     "model": "bridge on 34, 31, 41-43 and the implants in 32 and 33",
+     "load": "bite on the 32 unit, 25 N, 30 degrees lingual-apical"
+    },
+    {
+     "id": "implants_bridge_impl_canine33",
+     "model": "bridge on 34, 31, 41-43 and the implants in 32 and 33",
+     "load": "canine guidance on unit 33 (left excursion), 25 N, 45 degrees lingual-apical"
+    },
+    {
+     "id": "implants_bridge_impl_canine43",
+     "model": "bridge on 34, 31, 41-43 and the implants in 32 and 33",
+     "load": "canine guidance on 43 (right excursion), 25 N, 45 degrees lingual-apical"
+    },
+    {
+     "id": "implants_bridge_impl_chew34",
+     "model": "bridge on 34, 31, 41-43 and the implants in 32 and 33",
+     "load": "chewing on 34, 120 N along its axis"
+    },
+    {
+     "id": "implants_crowns_impl_incisal",
+     "model": "single crowns on the implants in 32 and 33, natural teeth",
+     "load": "bite on 31 and 41, 25 N each, on the labial incisal third, 30 degrees lingual-apical to the tooth axis"
+    },
+    {
+     "id": "implants_crowns_impl_incisal32",
+     "model": "single crowns on the implants in 32 and 33, natural teeth",
+     "load": "bite on the 32 unit, 25 N, 30 degrees lingual-apical"
+    },
+    {
+     "id": "implants_crowns_impl_canine33",
+     "model": "single crowns on the implants in 32 and 33, natural teeth",
+     "load": "canine guidance on unit 33 (left excursion), 25 N, 45 degrees lingual-apical"
+    },
+    {
+     "id": "implants_crowns_impl_canine43",
+     "model": "single crowns on the implants in 32 and 33, natural teeth",
+     "load": "canine guidance on 43 (right excursion), 25 N, 45 degrees lingual-apical"
+    },
+    {
+     "id": "implants_crowns_impl_chew34",
+     "model": "single crowns on the implants in 32 and 33, natural teeth",
+     "load": "chewing on 34, 120 N along its axis"
+    }
+   ],
+   "support": "the jaw is held where the field of view of the scan cuts it (both sides); muscles are not modelled",
+   "note": "functional (daily) loads; maximum biting is about 3x (front teeth) to 2.5x (34) these values"
+  }
+ },
+ "files": [
+  {
+   "path": "grid/baseline_s32.u8.gz",
+   "bytes": 81446,
+   "sha256": "479753c8171462376ff2bc0ff24a2a3ffd995fcc8617cb84125fa06ba95937f1",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/baseline_s33.u8.gz",
+   "bytes": 301542,
+   "sha256": "b379e983c9ea7b422594d82324d85d161cc66ce019f89e37141ff49ad21dcde8",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/swapped_s32.u8.gz",
+   "bytes": 104961,
+   "sha256": "7adf5f64e01d64e7f593032b6900b440c2d35956681f22ece7e06de99dd2f4b4",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/swapped_s33.u8.gz",
+   "bytes": 213406,
+   "sha256": "a4dfd4c6552eec6b418f97c24d0e5be1b4cf2dcc958fe1560a4c1328f28fc408",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate05_s32.u8.gz",
+   "bytes": 70413,
+   "sha256": "cf3ac10a1a97efa6d648c2b8fef13b45dd332ee21f3d5c4ded5feb00d76aca07",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate05_s33.u8.gz",
+   "bytes": 306762,
+   "sha256": "ae1a7d5250b17beb52db791563fd09f0a4f44834b6894f8e8f7f33632864a82a",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate05_swapped_s32.u8.gz",
+   "bytes": 93240,
+   "sha256": "2dadfc2d8d3d9cd72d52bbe65ebcf888223e2c05fc9cdc0f864d5f6d963600dc",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate05_swapped_s33.u8.gz",
+   "bytes": 217965,
+   "sha256": "2a52be061a0ff335584fbcd4efc012fadc31cc51f29718b6edc8555091efe7ad",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate10_s32.u8.gz",
+   "bytes": 53457,
+   "sha256": "0c2e0d6affdcd4e1551cf6aea275ceb2b053dc7f61ad570637361d4ec105e39b",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate10_s33.u8.gz",
+   "bytes": 280599,
+   "sha256": "ba9b7810d98f2ab8a82afce7afbb17b2d0e8982bd221ec36561b3d4698006081",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate10_swapped_s32.u8.gz",
+   "bytes": 66431,
+   "sha256": "96b5d3499dda8ae5ce0b16114b26f3f3cc149f0793d66d28c25d9f99ce0e27b7",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/ovate10_swapped_s33.u8.gz",
+   "bytes": 204444,
+   "sha256": "ea7d907f0c21f28f62fc55d4823088b2e6a661f42a156710a34b906e5a21a843",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/implants_unloaded_s32.u8.gz",
+   "bytes": 79516,
+   "sha256": "d7a2c1cd79e678bc999fb2fa181fec2e68a5fda6510e986618c42f496ff68580",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/implants_unloaded_s33.u8.gz",
+   "bytes": 209240,
+   "sha256": "7404914b9f29384a635d94578bd501471c25cc5636bd667e91c73462783aa3ad",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/both_empty_s32.u8.gz",
+   "bytes": 80775,
+   "sha256": "f302a3f338715afe8e22800029d728df249976278e1f622f45d092de023bc5be",
+   "kind": "grid"
+  },
+  {
+   "path": "grid/both_empty_s33.u8.gz",
+   "bytes": 214188,
+   "sha256": "2572a7bc0d68e934fae2d88a76f5823fc012fa6cbae78c8094814709c525cb34",
+   "kind": "grid"
+  },
+  {
+   "path": "series.json",
+   "bytes": 860293,
+   "sha256": "b7aaa8f4b6436587cee95cbdcdc0aa942b1608d379bdeebb7accee7bd2fa5dec",
+   "kind": "series"
+  },
+  {
+   "path": "numbers.json",
+   "bytes": 5826,
+   "sha256": "812338428e97bd8355159212c0a7ad31faeeed1342f13f7169c5559cdcf0e938",
+   "kind": "numbers"
+  },
+  {
+   "path": "static/mandible.glb",
+   "bytes": 2400296,
+   "sha256": "c6cf2a5d412f46b034d9821021d97ed00bae3adf3a57cef73999a2bb79169f92",
+   "kind": "mesh"
+  },
+  {
+   "path": "static/teeth.glb",
+   "bytes": 1200892,
+   "sha256": "0384fbfa6e85c2c6e5d3b418b758d457225337bfa18164c90cc0246ba6635494",
+   "kind": "mesh"
+  },
+  {
+   "path": "static/bridge.glb",
+   "bytes": 960744,
+   "sha256": "f5a086ee8a9b5b5377f6f307a87d70f40381e9970760728007825b5e90992360",
+   "kind": "mesh"
+  },
+  {
+   "path": "static/bridge_ovate.glb",
+   "bytes": 960748,
+   "sha256": "8701e4f428a5aa58e54019ef804c5cd36715face16fb53bdbd31a7eee356fe7f",
+   "kind": "mesh"
+  },
+  {
+   "path": "static/implants.glb",
+   "bytes": 288836,
+   "sha256": "ea23e3a5cf8c80d2f0440ab756114261680813d9f2b45662a66a2728c67c9c6d",
+   "kind": "mesh"
+  },
+  {
+   "path": "static/crowns.glb",
+   "bytes": 480744,
+   "sha256": "57429614579d8bb3130c26cb58035adc9b7fb7430e1a7530787bb329830e40a4",
+   "kind": "mesh"
+  },
+  {
+   "path": "static/mandible_strain.bin.gz",
+   "bytes": 1472312,
+   "sha256": "8b9fd3c75229729437826c9392429b3f624f4cf29aeee25b67ba92baec2a5849",
+   "kind": "strain"
+  }
+ ],
+ "first_view": [
+  "series.json",
+  "numbers.json",
+  "grid/baseline_s32.u8.gz",
+  "grid/baseline_s33.u8.gz",
+  "static/mandible.glb"
+ ],
+ "budget_bytes": 14000000,
+ "title_tr": "\u0130nsanda iki di\u015f yuvas\u0131",
+ "notes": "Model runs, not calibrated predictions and not medical advice. The values behind the rules come from published animal and human studies. Anonymised lower jaw, sockets 32 and 33.",
+ "notes_tr": "Bunlar model sim\u00fclasyonlar\u0131d\u0131r. Kalibre edilmi\u015f tahmin ya da t\u0131bbi tavsiye de\u011fildir. Kurallar\u0131n de\u011ferleri yay\u0131mlanm\u0131\u015f hayvan ve insan \u00e7al\u0131\u015fmalar\u0131ndan gelir. Anonimle\u015ftirilmi\u015f alt \u00e7ene, 32 ve 33 numaral\u0131 yuvalar."
+}

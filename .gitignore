@@ -21,3 +21,6 @@ film/.hyperframes/
 film/assets/data_old_*/
 film/assets/data/**/*.bin
 film/node_modules/
+
+# Web site build
+/design/work/

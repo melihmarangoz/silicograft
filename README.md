@@ -18,7 +18,9 @@ This is research code. It is not a medical device and must not be used to plan a
 |---|---|---|---|---|
 | Long bone | Empty 30 mm defect of Perier-Metz 2022, 3 seeds | bone at day 90: 106 ± 1 mm³; at day 359: 479 ± 51 mm³, with a bridge along the plate over 98 % of the defect and no union | month 3: about 170 mm³ (experiment), about 150 mm³ (their simulation); the same bridge and no union at 12 months | `long_bone/docs/makale_karsilastirma.md` (in Turkish) |
 
-The long-bone model gives less bone at month 3 than the experiment.
+The long-bone model gives less bone at month 3 than the experiment. The web site shows a newer set of runs, with bone
+turnover switched on: 99 ± 2 mm³ at day 90 and 418 ± 6 mm³ at day 359 (3 seeds). Turnover did not bring the model closer to
+the sheep.
 
 The dental model was fitted by hand to one dog study, Hong 2014 ([dental/hong/README.md](dental/hong/README.md)). That is
 a fit, not a validation: the same data were used to set the values. A calibration of the dental model on many published
@@ -56,7 +58,8 @@ against stored outputs is `core/regression/run_golden.sh` ([how it works](core/r
 | [core/SIGNALS.md](core/SIGNALS.md) | the optional signal stages A to E: what each one computes |
 | `dental/` | socket model: geometry, run tools, design, literature, the fit to Hong 2014 (`dental/hong/`) |
 | `long_bone/` | sheep tibia model: geometry, run tools, results, 3D viewers |
-| `site/`, `film/` | the project web site and an explainer film |
+| `site/`, `design/` | the project [web site](https://melihmarangoz.github.io/silicograft/) with its data ([format](docs/SITE_DATA_FORMAT.md)), and its build scripts |
+| `film/` | an explainer film |
 | [STATUS.md](STATUS.md) | where the project stands |
 | [docs/GLOSSARY.md](docs/GLOSSARY.md) | Turkish file and folder names that stay for compatibility |
 

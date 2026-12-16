@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SilicoGraft — Kemik nasıl iyileşir?</title>
+<meta name="description" content="Koyun kaval kemiği ve insanda iki diş yuvası üzerinden kemik iyileşmesini inceleyin.">
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="tr" href="../tr/index.html">
+<link rel="icon" href="../assets/icon.webp">
+<link rel="preload" href="../assets/fonts/BricolageGrotesque.woff2" as="font" crossorigin>
+<link rel="preload" href="../assets/fonts/Geologica.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script defer src="../js/landing.js"></script>
+</head>
+<body id="top" data-cut="75a82074d4ba943e-b763dcfb69cf9af0">
+<a class="skip" href="#model">Animasyonu geç</a>
+<header>
+ <a class="word" href="#top">SilicoGraft</a>
+ <nav><a href="#model">Model</a><a href="#run">Görüntüleyiciler</a><a href="#about">Hakkında</a></nav>
+ <div class="actions">
+  <div class="language"><a lang="en" href="../index.html" >EN</a><span>/</span><a lang="tr" href="../tr/index.html" aria-current="page">TR</a></div>
+  <a class="request" href="#request">Simülasyon iste<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></a>
+  <details><summary aria-label="Menü"><svg viewBox="0 0 26 16" width="26" height="16" stroke="currentColor" stroke-width="1.6"><path d="M0 3h26M0 13h26"/></svg></summary>
+   <div><a href="#model">Model</a><a href="#run">Görüntüleyiciler</a><a href="#about">Hakkında</a><a href="#request">Simülasyon iste</a></div>
+  </details>
+ </div>
+</header>
+<main>
+<div id="story">
+ <div class="stage">
+  <section class="intro">
+   <div class="environment"></div>
+   <div class="opening">
+    <h1>Kemik nasıl<br>iyileşir?</h1>
+    <p>SilicoGraft ile kemiğin nasıl iyileştiğini hücre hücre, gün gün izleyin.</p>
+    <a class="cue" href="#tibia"><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></span>Bir yılı görmek için kaydır</a>
+   </div>
+   <figure class="mark">
+    <img alt="S biçimindeki kemiğin iki ucunu birleştiren kehribar renkli iskele." width="1000" height="1600" fetchpriority="high" src="../assets/symbol.webp">
+    <figcaption>Gözenekli iskele · Temsili çizim</figcaption>
+   </figure>
+   <canvas class="light" aria-hidden="true"></canvas>
+   <img hidden alt="" data-src="../assets/relief.webp"><img hidden alt="" data-src="../assets/pores.webp"><img hidden alt="" data-src="../assets/mineral.webp"><img hidden alt="" data-src="../assets/throat.webp"><img hidden alt="" data-src="../assets/sinter.webp">
+  </section>
+  <section class="run" id="tibia">
+   <div class="window"><div class="specimen">
+    <img loading="lazy" src="../assets/section.webp" width="500" height="950" alt="Simülasyonun son gününde kaval kemiğinin kesiti. Plak solda.">
+    <img class="initial" loading="lazy" src="../assets/start.webp" width="500" height="950" alt="">
+    <canvas aria-label="Kaval kemiğinin yarım kesitinde doku simülasyonu. Plak solda." role="img"></canvas>
+    <div class="measure" aria-hidden="true"><span>30 mm</span></div>
+   </div></div>
+   <div class="info">
+    <h2>Kaval kemiğinde bir boşluk</h2>
+    <p>Çelik plak, koyunun kaval kemiğinde 30 mm’lik bir boşluğu açık tutuyor. Greft yok.</p>
+    <div class="live" hidden>
+     <div class="readout"><div class="day"><b></b>. gün</div>
+<div class="volume" id="amount">Yeni kemik <strong></strong></div></div>
+     <input type="range" aria-label="Simülasyon günü" aria-describedby="amount" min="0" value="0">
+     <ul><li hidden data-code="1">Kök hücre</li><li hidden data-code="2">Örgü kemik</li><li hidden data-code="3">Lamelli kemik</li><li hidden data-code="4">Kıkırdak</li><li hidden data-code="5">Fibröz doku</li><li hidden data-code="6">İlik</li><li hidden data-code="7">Greft</li></ul>
+     <small>Kök hücreler saydam gösteriliyor.</small>
+     <button type="button" popovertarget="reading">Nasıl okunur</button>
+     <aside popover id="reading">
+      <button type="button" popovertarget="reading" popovertargetaction="hide">Kapat</button>
+      <p><span id="sample" hidden>Örnek simülasyon.</span> Kesit tek bir simülasyondan. Ara günlerde iki kayıt arasında geçiş görüyorsunuz. Hacim, o gün tüm kalus için üç simülasyonun ortalamasıdır.</p>
+      <p class="porosity">Kemik vokselleri, içlerindeki kemik noktalarının oranına göre gözenekli çizildi.</p>
+      <p>Plak solda. Kemiğin uzatılan uçları, içlerindeki ilik ve 0,4 mm’den küçük ayrıntılar temsili çizimdir.</p>
+     </aside>
+    </div>
+    <p class="pending">İlk gün yükleniyor…</p>
+    <p class="still">Son günün kesiti. Kök hücreler saydam gösteriliyor. Kemiğin uzatılan uçları, içlerindeki ilik ve ince ayrıntılar temsili çizimdir.</p>
+   </div>
+  </section>
+ </div>
+</div>
+
+<section id="model" class="sequence">
+ <div class="scene">
+  <h2>Hücreler yarını nasıl şekillendirir?</h2>
+  <div class="path">
+   <ol><li><button type="button" data-step="0"><span>1</span>Hücreler</button><p>Hücreler göç eder, bölünür, farklılaşır ve ölür.</p></li><li><button type="button" data-step="1"><span>2</span>Doku</button><p>Kemik, kıkırdak ya da fibröz doku üretirler.</p></li><li><button type="button" data-step="2"><span>3</span>Sertlik</button><p>Her bölgenin sertliği doku karışımına bağlıdır.</p></li><li><button type="button" data-step="3"><span>4</span>Mekanik</button><p>CalculiX üç günde bir yük altında dokunun ne kadar şekil değiştirdiğini hesaplar.</p></li><li><button type="button" data-step="4"><span>5</span>Sinyaller</button><p>Her bölgede gerinim ve basınç farklıdır.</p></li><li><button type="button" data-step="5"><span>6</span>Hücre kaderi</button><p>Bu iki sinyal kök hücrelerin neye dönüşeceğini belirler. Ertesi gün döngü bu hücrelerle başlar.</p></li></ol>
+   <button type="button" data-step="6" class="turn">↻ &nbsp;Kemik döngüsü</button>
+  </div>
+  <div class="slide">
+   <div class="optics">
+    <div class="slide-still"><img loading="lazy" src="../assets/woven.webp" alt=""><img loading="lazy" src="../assets/stem.webp" alt=""><img loading="lazy" src="../assets/builder.webp" alt=""></div>
+    <canvas role="img" aria-label="Plak yanındaki doku büyütülmüş olarak görülüyor. Bir kök hücre kemik yapan osteoblasta dönüşüyor."></canvas>
+   </div>
+   <span class="cycle-day"></span><span class="annotation"></span>
+  </div>
+  <div class="explain">
+   <div class="sentences" aria-live="polite"></div>
+   <p class="renew"><span id="turnover">Örgü kemik zamanla lamelli kemiğe ve iliğe dönüşür.</span><span id="coming" hidden>Yakında örgü kemiğin yerini lamelli kemik ve ilik alacak.</span>
+    <span class="signal">Diş yuvalarında osteoklastlar kemiği de yıkar. RANKL onları tetikler, OPG frenler.</span></p>
+  </div>
+  <div class="notes"><small>Temsili çizim · Şekil değişimi abartılı</small><button type="button" popovertarget="technical">Ayrıntılar</button></div>
+  <aside popover id="technical" class="reader">
+   <button type="button" popovertarget="technical" popovertargetaction="hide">Kapat</button>
+   <p>Bir döngü kaval kemiğinde bir gün, diş yuvalarında yaklaşık iki gündür. Mezenkimal kök hücreler 0,1 mm aralıklı bir kafeste hareket eder. Osteoblastlar kemik, kondrositler kıkırdak, fibroblastlar fibröz doku üretir. Geri kalan kısım granülasyon dokusudur.</p>
+   <p>Her sonlu elemanın sertliği, son on günün ortalama doku karışımına göre hesaplanır. Granülasyon dokusunun sertliği 0,2 MPa, fibröz dokunun 2 MPa, kıkırdağın 10 MPa ve kemiğin 17.000 MPa’dır.</p>
+   <p>CalculiX üç günde bir ikinci dereceden dört yüzlü elemanlarla doğrusal elastik modeli çözer. Kaval kemiğine eksenel olarak 823 N kuvvet ve yaklaşık 9,8 N·m eğilme momenti uygulanır. Haritalar en küçük asal gerinimi ve hidrostatik basıncı temsil eder.</p>
+   <p>Claes–Heigele tipi kurala göre düşük sinyaller osteoblast, daha yüksek sinyaller kondrosit veya fibroblast oluşumunu destekler. Kaval kemiğinde örgü kemik üç hafta sonra olgunlaşmaya başlar. Beşte dördü lamelli kemiğe, beşte biri iliğe dönüşür. Bu değerler koyundan değil, köpek diş yuvalarından öğrenildi. Diş yuvalarında RANKL ayrıca kemik yüzeyinde osteoklast oluşumunu destekler. Osteoblastların ürettiği OPG ise RANKL’yi engeller. Kaval kemiği simülasyonunda osteoklast yok.</p>
+  </aside>
+  <img hidden data-slide="../assets/field.webp" alt=""><img hidden data-slide="../assets/pit.webp" alt=""><img hidden data-slide="../assets/layers.webp" alt=""><img hidden data-slide="../assets/clast.webp" alt="">
+ </div>
+</section>
+<section id="sockets" class="sequence">
+ <div class="scene">
+  <h2>Aynı diş yuvası, greftli ve greftsiz</h2>
+  <div class="dental-copy">
+   <p>Kimlik bilgileri çıkarılmış bir alt çenede 32 ve 33 numaralı dişlerin yuvalarını yaklaşık altı ay izliyoruz. Her yuvayı boşken ve β-TCP granülleriyle doluyken karşılaştırın.</p>
+   <div class="choose">Diş yuvası <button data-tooth="32">32</button><button data-tooth="33" aria-pressed="true">33</button></div>
+   <ul class="socket-key"><li data-code="2">Örgü kemik</li><li data-code="3">Lamelli kemik</li><li data-code="6">İlik</li><li data-code="7">β-TCP</li></ul>
+  </div>
+  <div class="dental-picture">
+   <div class="jaw"><img loading="lazy" src="../assets/mandible.webp" alt="Alt çene ve kalan dişler"><i></i></div>
+   <div class="pair"><div><span>Boş</span><div class="socket"><img loading="lazy" src="../assets/empty.webp" alt=""><canvas aria-label="Boş" role="img"></canvas></div><strong><noscript>%41</noscript></strong><small>Yeni kemik</small></div><div><span>β-TCP</span><div class="socket"><img loading="lazy" src="../assets/graft.webp" alt=""><canvas aria-label="β-TCP" role="img"></canvas></div><strong><noscript>%31</noscript></strong><small>Yeni kemik</small></div></div>
+  </div>
+  <div class="dental-readout">
+   <button type="button" class="enter-socket"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>İyileşmeyi izle</button>
+   <span class="pair-loading">Kesitler yükleniyor…</span>
+   <div class="readout"><div class="day"></div><button popovertarget="uncertainty">Ayrıntılar</button></div>
+   <input type="range" min="0" value="0" step="1" aria-label="Diş yuvasında iyileşme günü">
+   <small>Bunlar model simülasyonu, bir hasta için tahmin değil. Granüller yuvanın bir kısmını kaplıyor.</small>
+  </div>
+  <aside popover class="reader" id="uncertainty">
+   <button popovertarget="uncertainty" popovertargetaction="hide">Kapat</button>
+   <p>Fildişi örgü kemiği, açık mavi lamelli kemiği, kırmızı iliği, kehribar β-TCP’yi gösterir.</p>
+   <p>Model, yayımlanmış hayvan ve insan çalışmalarından alınan değerleri kullanır. Bu eğriler kalibre edilmiş tahminler değildir.</p>
+   <p>Altıncı ayda yeni kemik. Model parametreleri değiştiğinde 5. ve 95. yüzdelikler arasındaki aralık.</p>
+   <div>32 · Boş &nbsp; %7 – %63</div><div>32 · β-TCP &nbsp; %8 – %47</div><div>33 · Boş &nbsp; %12 – %59</div><div>33 · β-TCP &nbsp; %9 – %43</div>
+   <p>Gerçek belirsizlik daha büyüktür.</p>
+   <p>Bu, tedavilerin sıralaması değildir.</p>
+  </aside>
+  <div class="caution"><p>Köprü ve implantları da modelliyoruz. Modelde dişlere ya da yuvalara değmeyen köprüye binen ısırma yükü iyileşmeyi değiştirmiyor. Yuvalara bastıran bir köprü ise değiştiriyor. Daha az kemik oluşuyor, yerini fibröz doku alıyor.</p>
+  <small>Bu bir araştırmadır. Tıbbi tavsiye içermez.</small></div>
+  <noscript>33 numaralı yuva · Bunlar model simülasyonu, bir hasta için tahmin değil. Granüller yuvanın bir kısmını kaplıyor. <button popovertarget="uncertainty">Ayrıntılar</button></noscript>
+ </div>
+</section>
+<div class="chapters">
+ <section id="sheep">
+  <div><h2>Ne kadar yeni kemik oluştu?</h2>
+  <p>Üçüncü ayda kalustaki kemik hacmi.</p>
+  <a href="#perier-metz2022">Perier-Metz et al. (2022), Fig. 4a</a></div>
+  <div class="chart"><p class="conclusion">SilicoGraft, koyundakinden daha az kemik oluşturuyor.</p>Kemik döngüsü modeli koyuna yaklaştırmadı.<dl><div class="bar"><dt>Koyun</dt><dd>≈ 170 mm³</dd>
+      <div class="meter" aria-hidden="true"><i style="width:100%"></i></div></div><div class="bar"><dt>Yayımlanan model</dt><dd>≈ 150 mm³</dd>
+      <div class="meter" aria-hidden="true"><i style="width:88.23529411764706%"></i></div></div><div class="bar ours"><dt>SilicoGraft</dt><dd>99 ± 2 mm³ <small>(n = 3)</small></dd>
+      <div class="meter" aria-hidden="true"><i style="width:58.08158823529411%"></i><b style="left:57.18482352941175%;width:1.7935294117647058%"></b></div></div></dl>
+    <small>≈ şekilden yaklaşık olarak okundu. ± bir standart sapma.</small></div>
+ </section>
+ <section id="run"><h2>Simülasyonu kendin incele</h2>
+ <div class="instruments"><a class="row" href="../viewer/">
+   <div><img loading="lazy" src="../assets/section.webp" alt=""></div>
+   <span>Kalusun tamamı<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></span>
+   <small>Boşluğun tamamında simülasyonları karşılaştır.</small>
+  </a><a class="row" href="../cells/">
+   <div><img loading="lazy" src="../assets/sites.webp" alt=""></div>
+   <span>Tek tek hücreler<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></span>
+   <small>Bir bölge seç, hücreleri izle.</small>
+  </a><a class="row" href="../dental/">
+   <div><img loading="lazy" src="../assets/mandible.webp" alt=""></div>
+   <span>Diş yuvaları<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg></span>
+   <small>Çenedeki iki diş yuvasını incele.</small>
+  </a></div>
+ </section>
+ <section id="request">
+ <h2>Simülasyon iste</h2><p>Ücretsizdir.</p>
+ <form data-endpoint="https://formsubmit.co/ajax/melih6775@gmail.com" action="https://formsubmit.co/melih6775@gmail.com" method="post">
+  <input type="hidden" name="_subject" value="SilicoGraft run request">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://melihmarangoz.github.io/silicograft/tr/#request">
+  <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Ad soyad<input name="name" autocomplete="name" required></label>
+  <label>E-posta<input type="email" name="email" autocomplete="email" required></label>
+  <label>Kurum<input name="institution" autocomplete="organization"></label>
+  <label>Model<select name="model"><option value="long-bone">Uzun kemik, koyun kaval kemiği</option><option value="dental">β-TCP ile diş implantı</option><option value="custom">Özel model</option></select></label>
+  <label>Neyi değiştirelim?<textarea name="change" placeholder="Yük, boşluğun boyutu, greft ya da süre" required></textarea></label>
+  <button type="submit">İsteği gönder</button><output aria-live="polite"></output>
+ </form>
+ </section>
+ <section id="about">
+ <h2>Melih Marangoz</h2>
+ <p>İzmir Kâtip Çelebi Üniversitesinde biyomedikal mühendisliği öğrencisiyim. Kemik iyileşmesini bilgisayarda modelliyor, diş hekimliğinde kullanılan greft malzemeleri üzerine çalışıyorum.</p>
+ <p>SilicoGraft, bir Abaqus modelini açık kaynaklı araçlara taşıdığım bireysel bir ders projesi olarak başladı.</p>
+ <a href="https://github.com/melihmarangoz">GitHub</a> &nbsp; <a href="mailto:melih6775@gmail.com">melih6775@gmail.com</a>
+ </section>
+ <footer id="references"><h2>Kaynaklar</h2>
+ <ol>        <li id="perier-metz2022">Perier-Metz C et al. Acta Biomaterialia 2022;145:329-341. <a href="https://doi.org/10.1016/j.actbio.2022.04.008">doi.org/10.1016/j.actbio.2022.04.008</a></li>
+        <li id="perier-metz2020">Perier-Metz C, Duda GN, Checa S. Front Bioeng Biotechnol 2020;8:585799. <a href="https://doi.org/10.3389/fbioe.2020.585799">doi.org/10.3389/fbioe.2020.585799</a></li>
+        <li id="claes1999">Claes LE, Heigele CA. J Biomech 1999;32(3):255-266. <a href="https://doi.org/10.1016/S0021-9290(98)00153-5">doi.org/10.1016/S0021-9290(98)00153-5</a></li>
+        <li id="dhondt2004">Dhondt G. The finite element method for three-dimensional thermomechanical applications. Wiley 2004. <a href="https://doi.org/10.1002/0470021217">doi.org/10.1002/0470021217</a></li>
+</ol>
+ <p>SilicoGraft, CalculiX ile çalışır ve Camille Perier-Metz’in <a href="https://github.com/camille-PM/mechanobio_bone_2">mechanobio_bone_2</a> kodunu temel alır.</p>
+ <p>SilicoGraft’ın kendi kodu GNU AGPL-3.0 lisansıyla yayımlanır. mechanobio_bone_2 kaynaklı dosyalar Apache-2.0 lisansını korur.</p>
+ © 2026 Melih Marangoz</footer>
+</div>
+</main>
+</body>
+</html>

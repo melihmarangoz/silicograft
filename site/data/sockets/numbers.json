@@ -1,0 +1,249 @@
+{
+ "format": "sg-site-numbers",
+ "version": 3,
+ "dataset": "sockets",
+ "numbers": [
+  {
+   "id": "S6.boxes_hit.v0009",
+   "check": "S6",
+   "unit": "count",
+   "what": "Literature ranges of biopsy cores met by the virtual core, rules from studies, baseline, of 6",
+   "runs": [
+    "baseline"
+   ],
+   "value": 5,
+   "sd": null,
+   "n": null,
+   "of": 6,
+   "label": "Rules from studies",
+   "label_tr": "\u00c7al\u0131\u015fmalardan gelen kurallar"
+  },
+  {
+   "id": "S6.boxes_hit.hand_set",
+   "check": "S6",
+   "unit": "count",
+   "what": "Literature ranges of biopsy cores met by the virtual core, old hand-set rules, baseline, of 6",
+   "runs": [],
+   "value": 2,
+   "sd": null,
+   "n": null,
+   "of": 6,
+   "label": "Old hand-set rules",
+   "label_tr": "Elle ayarlanan eski kurallar"
+  },
+  {
+   "id": "S7.loaded_equals_unloaded",
+   "check": "S7",
+   "unit": "count",
+   "what": "Loaded runs whose every lattice equals the unloaded run with the same seed",
+   "runs": [
+    "natural_teeth",
+    "natural_teeth_swapped",
+    "bridge",
+    "bridge_swapped"
+   ],
+   "value": 4,
+   "sd": null,
+   "n": null,
+   "of": 4
+  },
+  {
+   "id": "S8.sd_new_bone_day182",
+   "check": "S8",
+   "unit": "points",
+   "what": "Seed SD of new bone at day 182",
+   "runs": [
+    "baseline"
+   ],
+   "value": 1.06,
+   "sd": null,
+   "n": null,
+   "note": "largest of 8, socket 32; limit 1.5"
+  },
+  {
+   "id": "band.rmse_held_out",
+   "check": "S6",
+   "unit": "points",
+   "what": "Held-out human RMSE of the release, shown next to the band",
+   "runs": [],
+   "value": 12.86,
+   "sd": null,
+   "n": null,
+   "note": "Error of the calibration on human studies it had not seen. It belongs to the emulators, not to these two sockets: do not print it as the error of these curves."
+  },
+  {
+   "id": "S1.within_limit",
+   "check": "S1",
+   "unit": "count",
+   "what": "v0009 code run against v0009 emulator, medians: whole-socket numbers within 3.0 points, of 9",
+   "runs": [],
+   "value": 5,
+   "sd": null,
+   "n": null,
+   "of": 9,
+   "note": "fail"
+  },
+  {
+   "id": "S1.largest_difference",
+   "check": "S1",
+   "unit": "points",
+   "what": "v0009 code run against v0009 emulator, medians: largest whole-socket difference (empty, NB, day 42)",
+   "runs": [],
+   "value": -9.98,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "S2.within_limit",
+   "check": "S2",
+   "unit": "count",
+   "what": "lattice margin 1.8 mm against 0.3 mm: whole-socket numbers within 3.0 points, of 9",
+   "runs": [],
+   "value": 9,
+   "sd": null,
+   "n": null,
+   "of": 9,
+   "note": "pass"
+  },
+  {
+   "id": "S2.largest_difference",
+   "check": "S2",
+   "unit": "points",
+   "what": "lattice margin 1.8 mm against 0.3 mm: largest whole-socket difference (empty, NB, day 182)",
+   "runs": [],
+   "value": -0.66,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "S2b.within_limit",
+   "check": "S2b",
+   "unit": "count",
+   "what": "lattice margin 1.8 mm and signal margin 1.6 mm against 0.3 mm: whole-socket numbers within 3.0 points, of 9",
+   "runs": [],
+   "value": 9,
+   "sd": null,
+   "n": null,
+   "of": 9,
+   "note": "pass"
+  },
+  {
+   "id": "S2b.largest_difference",
+   "check": "S2b",
+   "unit": "points",
+   "what": "lattice margin 1.8 mm and signal margin 1.6 mm against 0.3 mm: largest whole-socket difference (empty, NB, day 182)",
+   "runs": [],
+   "value": -1.34,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "S3.within_limit",
+   "check": "S3",
+   "unit": "count",
+   "what": "crest band off against 1.0 mm: whole-socket numbers within 2.0 points, of 9",
+   "runs": [],
+   "value": 9,
+   "sd": null,
+   "n": null,
+   "of": 9,
+   "note": "pass"
+  },
+  {
+   "id": "S3.largest_difference",
+   "check": "S3",
+   "unit": "points",
+   "what": "crest band off against 1.0 mm: largest whole-socket difference (empty, NB, day 182)",
+   "runs": [],
+   "value": 0.28,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "S4.within_limit",
+   "check": "S4",
+   "unit": "count",
+   "what": "mask mesh against gmsh mesh and tilted against straight: whole-socket numbers within 3.0 points, of 27",
+   "runs": [],
+   "value": 27,
+   "sd": null,
+   "n": null,
+   "of": 27,
+   "note": "pass"
+  },
+  {
+   "id": "S4.largest_difference",
+   "check": "S4",
+   "unit": "points",
+   "what": "mask mesh against gmsh mesh and tilted against straight: largest whole-socket difference (empty, NB, day 91)",
+   "runs": [],
+   "value": -2.86,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "S6.boxes_hit.v0009.whole.both_sides",
+   "check": "S6",
+   "unit": "count",
+   "what": "Literature ranges met, rules from studies, whole socket, baseline and swapped together, of 12",
+   "runs": [
+    "baseline",
+    "swapped"
+   ],
+   "value": 10,
+   "sd": null,
+   "n": null,
+   "of": 12
+  },
+  {
+   "id": "S6.boxes_hit.v0009.core.both_sides",
+   "check": "S6",
+   "unit": "count",
+   "what": "Literature ranges met, rules from studies, virtual core, baseline and swapped together, of 12",
+   "runs": [
+    "baseline",
+    "swapped"
+   ],
+   "value": 9,
+   "sd": null,
+   "n": null,
+   "of": 12
+  },
+  {
+   "id": "S6.boxes_hit.hand_set.whole.both_sides",
+   "check": "S6",
+   "unit": "count",
+   "what": "Literature ranges met, old hand-set rules, whole socket, baseline and swapped together, of 12",
+   "runs": [],
+   "value": 10,
+   "sd": null,
+   "n": null,
+   "of": 12
+  },
+  {
+   "id": "S6.boxes_hit.hand_set.core.both_sides",
+   "check": "S6",
+   "unit": "count",
+   "what": "Literature ranges met, old hand-set rules, virtual core, baseline and swapped together, of 12",
+   "runs": [],
+   "value": 4,
+   "sd": null,
+   "n": null,
+   "of": 12
+  }
+ ],
+ "runs_known": [
+  "baseline",
+  "swapped",
+  "natural_teeth",
+  "natural_teeth_swapped",
+  "bridge",
+  "bridge_swapped",
+  "ovate05",
+  "ovate05_swapped",
+  "ovate10",
+  "ovate10_swapped",
+  "implants_unloaded",
+  "both_empty"
+ ]
+}

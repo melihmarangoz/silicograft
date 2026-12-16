@@ -93,17 +93,19 @@ this repository and licensed under AGPL-3.0, except the third-party files
 below.
 
 Third-party files (each keeps its own licence)
-- site/vendor/three-0.147.0: three.js r147, MIT licence, copyright 2010-2022
-  three.js authors (licence text in that folder). The film and the viewers
-  load three.js from a CDN and do not redistribute it.
 - long_bone/web3d_uygulama/hucre/marching_cubes_r147.js: three.js r147
   MarchingCubes.js, MIT licence, with SilicoGraft changes marked in the file.
-- Mona Sans (site/assets/fonts/mona-sans-*.woff2,
-  film/assets/fonts/MonaSans-latin-var.woff2): SIL Open Font License 1.1,
-  copyright 2022 The Mona Sans Project Authors (site/assets/fonts/OFL-MonaSans.txt,
-  film/assets/fonts/OFL-MonaSans.txt).
-- IBM Plex Sans and IBM Plex Mono (site/assets/fonts/ibm-plex-*.woff2): SIL
-  Open Font License 1.1, copyright IBM Corp. (site/assets/fonts/OFL-IBMPlex.txt).
+  The film and the old viewers in long_bone/web3d_uygulama load three.js from
+  a CDN and do not redistribute it.
+- Mona Sans (film/assets/fonts/MonaSans-latin-var.woff2): SIL Open Font
+  License 1.1, copyright 2022 The Mona Sans Project Authors
+  (film/assets/fonts/OFL-MonaSans.txt).
+- Bricolage Grotesque (site/assets/fonts/BricolageGrotesque.woff2, a subset):
+  SIL Open Font License 1.1, copyright 2022 The Bricolage Grotesque Project
+  Authors (site/assets/fonts/OFL-BricolageGrotesque.txt).
+- Geologica (site/assets/fonts/Geologica.woff2, a subset): SIL Open Font
+  License 1.1, copyright 2020 The Geologica Project Authors
+  (site/assets/fonts/OFL-Geologica.txt).
 - Published measurements in dental/literature and dental/hong/data are numbers
   and short notes taken from the cited papers. The papers themselves are not
   in this repository.

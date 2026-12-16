@@ -1,0 +1,225 @@
+{
+ "format": "sg-site-numbers",
+ "version": 3,
+ "dataset": "tibia",
+ "numbers": [
+  {
+   "id": "E1.T0.bone_day90",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Callus bone (woven + lamellar) at day 90, arm T0, mean over seeds",
+   "runs": [
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": 106.3277,
+   "sd": 1.4555,
+   "n": 3,
+   "label": "Previous rules, new bone, day 90",
+   "label_tr": "\u00d6nceki kurallar, yeni kemik, 90. g\u00fcn"
+  },
+  {
+   "id": "E1.T0.bone_day359",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Callus bone at day 359, arm T0, mean over seeds",
+   "runs": [
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": 413.3683,
+   "sd": 31.4818,
+   "n": 3,
+   "label": "Previous rules, new bone, day 359",
+   "label_tr": "\u00d6nceki kurallar, yeni kemik, 359. g\u00fcn"
+  },
+  {
+   "id": "E2.T0.bridge_day359",
+   "check": "E2",
+   "unit": "percent",
+   "what": "Share of defect slices with bone along the plate at day 359, arm T0",
+   "runs": [
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": 98.7737,
+   "sd": 1.0751,
+   "n": 3,
+   "label": "Previous rules, bone along the plate, day 359",
+   "label_tr": "\u00d6nceki kurallar, plak boyunca kemik, 359. g\u00fcn"
+  },
+  {
+   "id": "E3.T0.gap_open_day359",
+   "check": "E3",
+   "unit": "bool",
+   "what": "Frontal section (plane x = 0) at day 359 shows an open gap centre, arm T0 (1 = open)",
+   "runs": [
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": 1,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "E1.T1.bone_day90",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Callus bone (woven + lamellar) at day 90, arm T1, mean over seeds",
+   "runs": [
+    "T1_bagsiz_orijinal_t12345"
+   ],
+   "value": 98.7387,
+   "sd": 1.5245,
+   "n": 3,
+   "label": "Bone turnover, new bone, day 90",
+   "label_tr": "Kemik d\u00f6ng\u00fcs\u00fc, yeni kemik, 90. g\u00fcn"
+  },
+  {
+   "id": "E1.T1.bone_day359",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Callus bone at day 359, arm T1, mean over seeds",
+   "runs": [
+    "T1_bagsiz_orijinal_t12345"
+   ],
+   "value": 418.3863,
+   "sd": 6.3227,
+   "n": 3,
+   "label": "Bone turnover, new bone, day 359",
+   "label_tr": "Kemik d\u00f6ng\u00fcs\u00fc, yeni kemik, 359. g\u00fcn"
+  },
+  {
+   "id": "E2.T1.bridge_day359",
+   "check": "E2",
+   "unit": "percent",
+   "what": "Share of defect slices with bone along the plate at day 359, arm T1",
+   "runs": [
+    "T1_bagsiz_orijinal_t12345"
+   ],
+   "value": 96.767,
+   "sd": 1.3924,
+   "n": 3,
+   "label": "Bone turnover, bone along the plate, day 359",
+   "label_tr": "Kemik d\u00f6ng\u00fcs\u00fc, plak boyunca kemik, 359. g\u00fcn"
+  },
+  {
+   "id": "E3.T1.gap_open_day359",
+   "check": "E3",
+   "unit": "bool",
+   "what": "Frontal section (plane x = 0) at day 359 shows an open gap centre, arm T1 (1 = open)",
+   "runs": [
+    "T1_bagsiz_orijinal_t12345"
+   ],
+   "value": 1,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "E3.T1.bone_ratio_to_control",
+   "check": "E3",
+   "unit": "ratio",
+   "what": "Day-359 bone of arm T1 over the control's",
+   "runs": [
+    "T1_bagsiz_orijinal_t12345",
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": 1.0121,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "E1.ref.sheep",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Sheep experiment, callus bone at day 90 (Perier-Metz 2022, read off Fig 4a)",
+   "runs": [],
+   "value": 170,
+   "sd": null,
+   "n": null,
+   "note": "Perier-Metz 2022, read off Fig 4a",
+   "label": "Sheep, day 90",
+   "label_tr": "Koyun, 90. g\u00fcn"
+  },
+  {
+   "id": "E1.ref.paper_model",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Perier-Metz 2022 model, callus bone at day 90 (read off Fig 4a)",
+   "runs": [],
+   "value": 150,
+   "sd": null,
+   "n": null,
+   "note": "Perier-Metz 2022, read off Fig 4a",
+   "label": "Published model, day 90",
+   "label_tr": "Yay\u0131mlanm\u0131\u015f model, 90. g\u00fcn"
+  },
+  {
+   "id": "E1.control_band.day90",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Control sanity band at day 90 (106 +/- 6)",
+   "runs": [
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": 106,
+   "sd": null,
+   "n": null,
+   "low": 100,
+   "high": 112
+  },
+  {
+   "id": "E1.control_band.day359",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Control sanity band at day 359 (479 +/- 102)",
+   "runs": [
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": 479,
+   "sd": null,
+   "n": null,
+   "low": 377,
+   "high": 581
+  },
+  {
+   "id": "E1.margin_m",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Margin m = max(10 mm3, 2 x pooled seed SD)",
+   "runs": [],
+   "value": 10.0,
+   "sd": null,
+   "n": null
+  },
+  {
+   "id": "E1.verdict",
+   "check": "E1",
+   "unit": "text",
+   "what": "Verdict of the main new arm against the control: better, same or worse",
+   "runs": [
+    "T1_bagsiz_orijinal_t12345",
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": "same",
+   "sd": null,
+   "n": null,
+   "note": "The rules with bone turnover make about as much bone at day 90 as the previous rules."
+  },
+  {
+   "id": "E1.gain_day90",
+   "check": "E1",
+   "unit": "mm3",
+   "what": "Callus bone at day 90, arm T1 minus arm T0, means of 3 seeds",
+   "runs": [
+    "T1_bagsiz_orijinal_t12345",
+    "T0_bagsiz_orijinal_t12345"
+   ],
+   "value": -7.589,
+   "sd": null,
+   "n": null
+  }
+ ],
+ "runs_known": [
+  "T1_bagsiz_orijinal_t12345",
+  "T0_bagsiz_orijinal_t12345",
+  "T1_bagsiz_claes_t12345",
+  "T1_bagli_orijinal_t12345"
+ ]
+}
