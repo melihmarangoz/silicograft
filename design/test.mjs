@@ -230,3 +230,51 @@ for(let i=0;i<mixed.index.length;i++){
  assert.equal(Math.round(mixed.share[j]*100),i<30?12:93)
  assert(mixed.xyz.subarray(j*6,j*6+6).every(Number.isFinite))
 }
+
+// Scene clocks: holds, moves, the data gate, the visitor taking over.
+import {timeline,linear} from '../site/src/autoplay.js'
+{
+ let loaded=false,now=0
+ const clock=timeline([{to:0,hold:1},{to:.5,move:1,hold:1,ease:linear},{to:1,move:2,ease:linear}],(v,to)=>to<1||loaded)
+ const run=seconds=>{for(const end=now+seconds*1000;now<end;now+=50)clock.tick(now)}
+ run(5)
+ assert.equal(clock.value,0)
+ clock.show(true)
+ run(1.5)
+ assert(Math.abs(clock.value-.25)<.03)
+ clock.show(false)
+ run(5)
+ assert(Math.abs(clock.value-.25)<.03)
+ clock.show(true)
+ run(2)
+ assert.equal(clock.value,.5)
+ run(3)
+ assert.equal(clock.value,.5)
+ loaded=true
+ run(1)
+ assert(Math.abs(clock.value-.75)<.03)
+ assert(clock.playing)
+ clock.set(.3)
+ run(3)
+ assert.equal(clock.value,.3)
+ assert(!clock.playing)
+ clock.set(.8,1)
+ run(.5)
+ assert(clock.value>.3&&clock.value<.8)
+ run(1)
+ assert.equal(clock.value,.8)
+ clock.play(clock.value)
+ run(2)
+ assert.equal(clock.value,1)
+ assert(!clock.playing)
+ assert.equal(clock.tick(now),Infinity)
+ clock.play()
+ assert.equal(clock.value,0)
+ assert(clock.playing)
+ // A long hold ends on time even when the page only wakes for it.
+ now+=1000;clock.tick(now)
+ now+=1000;clock.tick(now)
+ now+=50;clock.tick(now)
+ assert(clock.value>0)
+}
+console.log('Scene clocks passed')

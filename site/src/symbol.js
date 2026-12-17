@@ -144,7 +144,7 @@ function flatLight(canvas,[poster,,pores,mineral,throat,micro]){
 export function symbol(intro,schedule){
   const poster=intro.querySelector('.mark img'), env=intro.querySelector('.environment')
   let canvas=intro.querySelector('.light'),paint,rect,W,H,epoch,px=0,py=0,tx=0,ty=0
-  let last=0,slow=0,ratio=1,started=false,awake=false
+  let last=0,slow=0,ratio=1,started=false,awake=false,settled=false
   const images=[poster,...intro.querySelectorAll('img[data-src]')]
   const clamp=t=>Math.max(0,Math.min(1,t))
   const ease=t=>clamp(t)**2*(3-2*clamp(t))
@@ -157,7 +157,7 @@ export function symbol(intro,schedule){
     if(started)return
     started=true
     for(const img of images.slice(1))img.src=img.dataset.src
-    try{await Promise.all(images.map(i=>i.decode()))}catch{return}
+    try{await Promise.all(images.map(i=>i.decode()))}catch{settled=true;return}
     try{paint=glLight(canvas,images);if(paint)paint.gl=true}catch{}
     function fallback(){
       const next=canvas.cloneNode(false)
@@ -168,6 +168,7 @@ export function symbol(intro,schedule){
     }
     if(!paint)fallback()
     else canvas.addEventListener('webglcontextlost',fallback,{once:true})
+    settled=true
     schedule()
   }
   addEventListener('pointermove',e=>{
@@ -219,5 +220,6 @@ export function symbol(intro,schedule){
     if(canvas.hidden){poster.style.visibility='hidden';canvas.hidden=false}
     return awake
   }
-  return {init,layout,reset,draw}
+  // settled: the textures for the dive are ready, or failed and the poster stands in.
+  return {init,layout,reset,draw,settled:()=>settled}
 }

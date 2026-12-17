@@ -80,8 +80,7 @@ button{background:none;border:0;font:inherit;padding:0;cursor:pointer}
 #reading{background:var(--ground);color:var(--white);padding:1.4em 1.6em 2em;width:min(90vw,30em);border:1px solid var(--line);text-align:left}
 #reading button{display:block;margin-left:auto}
 #reading::backdrop{background:#130913a8}
-.active #story{height:550svh}
-.active .stage{position:sticky;top:0;height:100svh;overflow:clip}
+.active .stage{position:relative;height:100svh;overflow:clip}
 .active .run,.active .intro{position:absolute;inset:0}
 .active .intro{pointer-events:none;z-index:2}
 .active .cue{pointer-events:auto}
@@ -106,8 +105,8 @@ footer{font-size:.88em}
  .actions{gap:5vw}
  header summary{cursor:pointer;list-style:none;padding:12px 0 12px 4px;line-height:0}
  summary::-webkit-details-marker{display:none}
- details div{position:absolute;right:0;top:100%;width:12em;padding:.4em 1.2em;background:var(--ground);border:1px solid var(--line)}
- details a{display:block;padding:.75em 0}
+ header details div{position:absolute;right:0;top:100%;width:12em;padding:.4em 1.2em;background:var(--ground);border:1px solid var(--line)}
+ header details a{display:block;padding:.75em 0}
 }
 @media(max-aspect-ratio:1/1){
  :root{--head:clamp(52px,8svh,100px);--edge:6vw;--body:clamp(15px,2.35vw,23px)}
@@ -234,9 +233,8 @@ html:not(.script) .turn{padding:0}
 
 /* The comparison stays on a shared linear scale. */
 .chapters{width:min(84%,156svh)}
-.chapters section{padding:11svh 0}
+.chapters section{padding:6svh 0}
 #sheep,#about,#request{display:grid;grid-template-columns:38% 54%;justify-content:space-between;align-content:center}
-#sheep{min-height:80svh}
 #sheep a{font-size:.82em}
 .chart dl{display:block;max-width:none}
 .chart .conclusion{font-size:1.25em;line-height:1.35;margin:0 0 1.85em;color:var(--white);max-width:21em}
@@ -275,13 +273,17 @@ textarea::placeholder{color:var(--dim)}
 #about h2{grid-row:1/5}
 #about p,#about a{grid-column:2;margin:0 0 1em}
 #about a{width:fit-content}
-.chapters footer{font-size:max(13px,.77em);padding:3em 0 4em;color:var(--dim)}
-.chapters footer h2{font-size:2.1em}
+.chapters footer{font-size:max(13px,.77em);padding:2em 0 3em;color:var(--dim)}
+.chapters footer h2{font-size:2.1em;margin:0}
 footer ol{max-width:100%;padding-left:1.4em}
+/* The reference list opens on tap; its heading is the switch. */
+footer summary{display:flex;align-items:center;gap:.7em;width:fit-content;cursor:pointer;list-style:none;padding:.3em 0}
+footer summary::-webkit-details-marker{display:none}
+footer summary:after{content:"";width:.5em;height:.5em;margin-top:-.25em;border:solid var(--light);border-width:0 2px 2px 0;transform:rotate(45deg)}
+footer [open] summary:after{margin-top:.25em;transform:rotate(-135deg)}
+footer summary:hover{color:var(--light)}
 @media(prefers-reduced-motion:no-preference){
- .active #model{height:595svh}
- .active #sockets{height:420svh}
- .active .scene{height:100svh;position:sticky;top:0}
+ .active .scene{height:100svh}
 }
 @media(prefers-reduced-motion:reduce){.row img{transition:none}}
 @media(max-aspect-ratio:1/1){
@@ -316,14 +318,20 @@ footer ol{max-width:100%;padding-left:1.4em}
  .dental-readout input{margin:.2em 0;height:2em}
  .caution{font-size:.83em;line-height:1.4}
  .chapters{width:88%}
- #sheep,#about,#request,.instruments{display:block;min-height:0}
- .chapters section{padding:8svh 0}
- .chart,.instruments,#request form{margin-top:2em}
- .chart .conclusion{font-size:1.1em}
- .bar{font-size:clamp(13px,3.7vw,22px)}
- .row{margin-top:2.6em}
- .row:first-child div{height:39svh}
- .row div{height:26svh}
+ #sheep,#about,#request{display:block;min-height:0}
+ .chapters section{padding:4svh 0}
+ .chart,.instruments,#request form{margin-top:1.4em}
+ .chart .conclusion{font-size:1.1em;margin-bottom:1.2em}
+ .bar{font-size:clamp(13px,3.7vw,22px);margin:.9em 0}
+ .chart>small{margin-top:1.4em}
+ /* The two smaller viewers sit side by side under the first. */
+ .instruments{grid-template-columns:1fr 1fr;gap:1.6em 5%}
+ .row:first-child{grid-column:1/-1;grid-row:auto}
+ .row:first-child div{height:27svh}
+ .row div{height:16svh}
+ .row span{font-size:1.4em}
+ form{gap:1em}
+ textarea{height:4.6em}
  #about a{display:inline-block;margin-right:1em}
  .reader{text-align:left}
 }
@@ -371,9 +379,9 @@ footer ol{max-width:100%;padding-left:1.4em}
 }
 @media(min-aspect-ratio:1001/1000){
  .instruments{gap:2em 7%;margin-top:2.25em}
- .row:first-child div{height:52svh}
- .row div{height:19svh}
- #run{padding:7svh 0}
+ .row:first-child div{height:48svh}
+ .row div{height:18svh}
+ #run{padding:5svh 0}
 }
 @media(prefers-reduced-motion:no-preference){
  form :is(input,textarea,select),.chapters a,header a{transition:color .18s,border-color .18s}

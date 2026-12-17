@@ -5,7 +5,8 @@ const ease=(x,a,b)=>{
 const boneY=x=>665+35*Math.sin(.008*x+1)+18*Math.cos(.018*x)
 
 // The same illustrated field stays in view. All positions, including mesh
-// coordinates and the return path into the next day, depend on scroll alone.
+// coordinates and the return path into the next day, depend on the scene's
+// progress alone.
 export function model(section,t,seek){
   const canvas=section.querySelector('canvas'),ctx=canvas.getContext('2d')
   const controls=[...section.querySelectorAll('[data-step]')]

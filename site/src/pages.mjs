@@ -152,8 +152,8 @@ ${chapters({steps,t,tr,finalPercent,ranges,legend,socketKey,root,arrow,turnover,
  <p>${t('SilicoGraft began as my one-person course project, a port of an Abaqus model to open tools.','SilicoGraft, bir Abaqus modelini açık kaynaklı araçlara taşıdığım bireysel bir ders projesi olarak başladı.')}</p>
  <a href="https://github.com/melihmarangoz">GitHub</a> &nbsp; <a href="mailto:melih6775@gmail.com">melih6775@gmail.com</a>
  </section>
- <footer id="references"><h2>${t('References','Kaynaklar')}</h2>
- <ol>${refs}</ol>
+ <footer id="references"><details><summary><h2>${t('References','Kaynaklar')}</h2></summary>
+ <ol>${refs}</ol></details>
  <p>${t('SilicoGraft runs on CalculiX and builds on Camille Perier-Metz’s','SilicoGraft, CalculiX ile çalışır ve Camille Perier-Metz’in')} <a href="https://github.com/camille-PM/mechanobio_bone_2">mechanobio_bone_2</a>${t('.',' kodunu temel alır.')}</p>
  <p>${t("SilicoGraft's own code is released under the GNU AGPL-3.0; the files from mechanobio_bone_2 keep their Apache-2.0 licence.",'SilicoGraft’ın kendi kodu GNU AGPL-3.0 lisansıyla yayımlanır. mechanobio_bone_2 kaynaklı dosyalar Apache-2.0 lisansını korur.')}</p>
  © 2026 Melih Marangoz</footer>

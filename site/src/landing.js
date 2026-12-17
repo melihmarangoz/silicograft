@@ -2,6 +2,7 @@ import {comparison} from './chart.js'
 import {scenes} from './scenes.js'
 import {symbol} from './symbol.js'
 import {renderer} from './gpu.js'
+import {timeline,watch,linear} from './autoplay.js'
 
 const $=s=>document.querySelector(s)
 const root=new URL('../',document.currentScript.src || location.href)
@@ -21,27 +22,63 @@ function smooth(a,b,v){
 const copy=[...info.children]
 const light=symbol(intro,schedule),caption=$('figcaption')
 const mobile=matchMedia('(max-aspect-ratio:1/1)')
-let canvas=$('.specimen canvas'),worker,gpu,ctx,meta,end,track=0,entry=0,current=0,lastDraw=-1,requested=-1
-let resolution=0,busy=false,raf=0,frames=0,lastTime=0,slow=0,progress=0,error=null
+let canvas=$('.specimen canvas'),worker,gpu,ctx,meta,end,current=0,lastDraw=-1,requested=-1
+let resolution=0,busy=false,raf=0,timer=0,frames=0,lastTime=0,slow=0,error=null
 const pairs=[]
-let exactY=-1,exactDay=0, previousEntry=-1
+let pinned=null,previousEntry=-1
+// The opening story is one screen. Its own clock runs from 0 to 1: the title
+// holds, the view dives through a pore of the scaffold into the tibia gap
+// (0 to ENTRY), then the days run from 0 to the last day (ENTRY to 1).
+const ENTRY=.2222
+const motion=()=>!reduced.matches && !error
+const story_frames={opening:0,scaffold:.054,pore:.101,passage:.142,tibia:ENTRY,lastDay:1}
+const dayAt=s=>Math.max(0,(s-ENTRY)/(1-ENTRY))*(end||0)
+function loaded(day){
+  if(!meta) return false
+  if(!gpu) return true
+  let i=0
+  while(i<meta.days.length-2 && day>meta.days[i+1]) i++
+  return !!(pairs[i]&&pairs[i+1])
+}
+const clock=timeline([
+  {to:0,hold:5},
+  {to:ENTRY,move:5.5,hold:.8,ease:linear},
+  {to:1,move:18,ease:linear}
+],(s,to)=>to===ENTRY?light.settled()&&loaded(0):loaded(dayAt(s)))
 const hook=window.__sg={
   ready:false,
   sections:{},
-  setScroll(p){seek(Math.max(0,p)*track)},
+  // Values up to 1 show that frame of the opening story; larger values
+  // scroll to 1 + the given number of screen heights.
+  setScroll(p){
+    p=Math.max(0,p)
+    if(p<=1){
+      pinned=null
+      if(motion()) clock.set(p)
+      scrollTo(0,story.offsetTop+(motion()?0:p>=ENTRY?run.offsetTop:0))
+    }else scrollTo(0,(p-1)*innerHeight)
+    refresh()
+  },
   setDay(d){
     if(!meta) return
-    current=Math.max(0,Math.min(end,d))
-    seek(entry+(track-entry)*current/end,current)
+    show(d)
+    scrollTo(0,story.offsetTop+(motion()?0:run.offsetTop))
+    refresh()
   },
-  stats:()=>({ready:hook.ready,progress,day:current,renderedDay:lastDraw,frames,
+  stats:()=>({ready:hook.ready,progress:motion()?clock.value:1,day:current,renderedDay:lastDraw,frames,
     run:meta?.run,renderer:gpu?'webgl2':ctx?'canvas2d':'still',resolution,
-    width:canvas.width,height:canvas.height,entry:entry/track,scrollRange:track,scenes:chapters.state,error})
+    width:canvas.width,height:canvas.height,entry:ENTRY,scrollRange:story.offsetHeight,
+    playing:{story:motion()&&clock.playing,...chapters.frames().playing},
+    frame:{story:clock.value,...chapters.frames()},scenes:chapters.state,error})
 }
-function seek(y,day){
-  scrollTo(0,story.offsetTop+y)
-  exactY=day==null?-1:-story.getBoundingClientRect().top
-  exactDay=day
+// The visitor (or the slider) picks a day: the story's clock stops there.
+function show(d){
+  d=Math.max(0,Math.min(end,d))
+  pinned={s:ENTRY+(1-ENTRY)*d/end,day:d}
+  if(motion()) clock.set(pinned.s)
+  current=d
+}
+function refresh(){
   if(raf)cancelAnimationFrame(raf)
   update()
 }
@@ -55,8 +92,8 @@ function readings(day){
   volume.hidden=v==null
   if(v!=null) amount.textContent=format.format(v)+' mm³'
 }
-function animate(y){
-  const p=clamp(y/entry), travel=clamp((y-entry)/(track-entry))
+function animate(s){
+  const p=clamp(s/ENTRY), travel=clamp((s-ENTRY)/(1-ENTRY))
   const moved=p!==previousEntry
   if(moved){
     previousEntry=p
@@ -81,7 +118,7 @@ function animate(y){
   specimen.style.transform=`translate(calc(-50% + ${shift}vw),-50%) rotate(${turn}deg) scale(${1-(mobile.matches ? .12 : .27)*approach+.027*travel})`
   measure.style.opacity=smooth(.85,1,p)*(1-smooth(0,.2,travel))
   current=travel*end || 0
-  if(Math.abs(y-exactY)<.01) current=exactDay
+  if(pinned && pinned.s===s) current=pinned.day
 }
 function draw(){
   if(!meta || current===lastDraw || busy || document.hidden) return
@@ -92,7 +129,7 @@ function draw(){
   if(gpu) {
     if(!pairs[i]||!pairs[i+1]) return
     const now=performance.now()
-    // Only consider adjacent scroll frames, never the pause between gestures.
+    // Only consider adjacent frames, never the pause between gestures.
     if(now-lastTime>21 && now-lastTime<65) slow++
     else slow=Math.max(0,slow-1)
     if(slow>7 && resolution>5){resolution--;slow=0}
@@ -112,18 +149,25 @@ function present(day){
   run.classList.remove('loading')
   readings(day)
 }
+// One frame loop for the whole page. It runs while a clock moves or the
+// title's light plays, and sleeps through the pauses between steps.
 function update(){
   raf=0
+  clearTimeout(timer)
   if(document.hidden) return
-  chapters.update()
-  const y=-story.getBoundingClientRect().top
-  progress=Math.max(0,y/track)
-  if(y>track+innerHeight || y < -innerHeight) return
-  if(!reduced.matches && !error) animate(y)
-  if(lastDraw!==current && visible()) draw()
+  const now=performance.now()
+  let wait=chapters.update(now)
+  if(motion()) wait=Math.min(wait,clock.tick(now))
+  const rect=story.getBoundingClientRect()
+  if(rect.bottom>0 && rect.top<innerHeight){
+    if(motion()) animate(clock.value)
+    if(lastDraw!==current && visible()) draw()
+  }
+  if(wait===0) schedule()
+  else if(wait<Infinity) timer=setTimeout(schedule,wait*1000)
 }
 function visible(){
-  if(!reduced.matches && progress*track<=entry*.18)return false
+  if(motion() && clock.value<=ENTRY*.18)return false
   const rect=run.getBoundingClientRect()
   return !document.hidden && rect.bottom>0 && rect.top<innerHeight
 }
@@ -132,20 +176,17 @@ function schedule(){
 }
 function layout(){
   previousEntry=-1
-  const motion=!reduced.matches && !error
-  document.documentElement.classList.toggle('active',motion)
-  entry=motion?stage.offsetHeight:run.offsetTop
-  track=motion?story.offsetHeight-entry:entry
-  if(motion)light.layout()
+  document.documentElement.classList.toggle('active',motion())
+  if(motion())light.layout()
   else {
     light.reset()
     for(const el of [intro,opening,run,mark,caption,...copy,specimen,measure]) {
       el.removeAttribute('style')
       el.inert=false
     }
-    current=end||0
+    current=pinned?.day??(end||0)
   }
-  chapters.layout(track,entry)
+  chapters.layout(story_frames)
   if(gpu) resolution=chooseScale()
   lastDraw=-1
   schedule()
@@ -157,7 +198,6 @@ function chooseScale(){
 function fallback(message){
   error=message
   run.classList.remove('loading')
-  entry=innerHeight
   worker?.terminate()
   document.documentElement.classList.remove('active')
   for(const el of [intro,opening,run,mark,...copy,specimen,measure]) {
@@ -197,7 +237,7 @@ function start(software=false){
       else {canvas.width=data.w;canvas.height=data.h}
       $('.chart').innerHTML=comparison(meta.numbers,meta.run,tr)
       chapters.setDay(meta.seriesDays?.[3])
-      chapters.layout(track,entry)
+      chapters.layout(story_frames)
       for(const li of document.querySelectorAll('.live [data-code]')) li.hidden=!meta.used[li.dataset.code]
       $('#sample').hidden=!meta.sample
       const turnover=!!(meta.used[3])
@@ -230,17 +270,47 @@ function start(software=false){
     start(true)
   },{once:true})
 }
-slider.addEventListener('input',()=>hook.setDay(+slider.value))
+slider.addEventListener('input',()=>{show(+slider.value);schedule()})
+// Touching the slider hands the days to the visitor at once.
+slider.addEventListener('pointerdown',()=>{if(motion()&&clock.playing){show(current);schedule()}})
 $('.cue').addEventListener('click',e=>{
   e.preventDefault()
-  seek(entry)
-  if(meta) slider.focus({preventScroll:true})
+  if(motion()){
+    // Start the dive now instead of waiting on the title.
+    pinned=null
+    clock.play(clock.value)
+    refresh()
+  }else{
+    scrollTo(0,story.offsetTop+run.offsetTop)
+    if(meta) slider.focus({preventScroll:true})
+  }
 })
+// The name in the header goes back to the title and plays the story again.
+$('header .word').addEventListener('click',()=>{
+  if(!motion()) return
+  pinned=null
+  clock.play()
+  schedule()
+})
+watch(story,clock,schedule)
 const menu=$('header details')
 menu.addEventListener('click',e=>{if(e.target.closest('a')) menu.open=false})
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&menu.open){menu.open=false;$('summary').focus()}
 })
+// The reference list is closed until asked for. Links to a reference, or to
+// the list from the viewers, open it first so the target is in view.
+const sources=$('#references details')
+function reveal(hash){
+  const el=hash.length>1&&document.getElementById(decodeURIComponent(hash.slice(1)))
+  if(el&&(el===sources.parentNode||sources.contains(el))) sources.open=true
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]')
+  if(a) reveal(a.hash)
+})
+addEventListener('hashchange',()=>reveal(location.hash))
+reveal(location.hash)
 for(const a of document.querySelectorAll('.language a')) a.addEventListener('click',()=>{
   try{localStorage.setItem('sg-language',a.lang)}catch{}
 })
@@ -267,9 +337,9 @@ run.classList.add('loading')
 layout()
 addEventListener('scroll',schedule,{passive:true})
 addEventListener('resize',layout)
-document.fonts.ready.then(()=>chapters.layout(track,entry))
+document.fonts.ready.then(()=>chapters.layout(story_frames))
 document.addEventListener('visibilitychange',schedule)
-reduced.addEventListener('change',()=>{layout();if(!reduced.matches)light.init()})
+reduced.addEventListener('change',()=>{layout();if(!reduced.matches){light.init();clock.play()}})
 requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(!reduced.matches)light.init()
   try{start()}catch(e){fallback(e.message)}

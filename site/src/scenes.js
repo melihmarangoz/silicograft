@@ -1,4 +1,5 @@
 import {model} from './model.js'
+import {timeline as sceneClock,watch,linear} from './autoplay.js'
 
 const clamp=t=>Math.max(0,Math.min(1,t))
 function ease(a,b,v){
@@ -7,6 +8,9 @@ function ease(a,b,v){
 }
 const $=q=>document.querySelector(q)
 const all=q=>[...document.querySelectorAll(q)]
+
+const names=['cells','tissue','stiffness','mechanics','signals','decision','turnover','lamellar']
+const socketFrames={jaw:0,sockets:.25,socketMid:.625,socketEnd:1}
 
 export function scenes({hook,t,root,local,reduced,format,schedule}){
   const modelBox=$('#model'),jawBox=$('#sockets'),jaw=$('.jaw')
@@ -17,16 +21,27 @@ export function scenes({hook,t,root,local,reduced,format,schedule}){
   const labels=all('.pair strong')
   const cache=views.map(()=>[document.createElement('canvas'),document.createElement('canvas')])
   const state={model:'idle',sockets:'idle',socket:'33',day:null}
-  let dental,worker,loadedFrames=[],shown=-1,shownIndex=-1,span,staticModel=0,staticSocket=0
-  let positions={},ranges=[]
+  let dental,worker,loadedFrames=[],shown=-1,shownIndex=-1,staticModel=0,staticSocket=0
+  let positions={}
   document.documentElement.classList.add('script')
-  const diagram=model(modelBox,t,p=>go(0,p))
-  function go(i,f){
+  const diagram=model(modelBox,t,p=>go(0,p,.9))
+  // Each step stays long enough to read its sentence, then the field moves on.
+  const sentences=[...modelBox.querySelectorAll('li p'),modelBox.querySelector('.renew')]
+  const read=i=>Math.max(3,Math.min(5.5,1.6+.035*(sentences[Math.min(i,6)]?.textContent.trim().length||0)))
+  const clocks=[
+    sceneClock([{to:0,hold:.6},...diagram.positions.map((to,i,all)=>({to,move:Math.max(.8,1.1*7.5*(to-(all[i-1]??0))),hold:read(i)}))],
+      ()=>state.model==='ready'),
+    sceneClock([{to:0,hold:2.4},{to:.25,move:3,hold:.6,ease:linear},{to:1,move:13,ease:linear}],
+      ()=>state.sockets==='ready')
+  ]
+  clocks.forEach((clock,i)=>watch(scenes[i],clock,schedule))
+  // The visitor's controls stop the scene's own clock.
+  function go(i,f,time=0){
     if(reduced.matches){
       if(i===0)staticModel=f
       else staticSocket=f
-      schedule()
-    }else scrollTo(0,ranges[i].top+ranges[i].duration*f)
+    }else clocks[i].set(f,time)
+    schedule()
   }
   function loadSocket(socket){
     worker?.terminate()
@@ -123,7 +138,9 @@ export function scenes({hook,t,root,local,reduced,format,schedule}){
     if(reduced.matches)schedule()
   }
   $('.enter-socket').onclick=()=>{
-    go(1,.25)
+    // The visitor asked to watch the healing: play it now, from the jaw on.
+    if(reduced.matches)go(1,.25)
+    else{clocks[1].play(clocks[1].value);schedule()}
     requestAnimationFrame(()=>timeline.focus({preventScroll:true}))
   }
   timeline.oninput=()=>go(1,.25+.75*timeline.value/timeline.max)
@@ -137,44 +154,47 @@ export function scenes({hook,t,root,local,reduced,format,schedule}){
     }
   },{rootMargin:'100% 0px'})
   scenes.forEach(s=>near.observe(s))
-  function layout(track,entry){
-    span=track
-    ranges=scenes.map(el=>({top:el.offsetTop,duration:reduced.matches?0:Math.max(0,el.clientHeight-el.firstElementChild.offsetHeight)}))
+  // Section values up to 1 are frames of the opening story. Larger values
+  // are 1 + the scroll position in screen heights (see hook.setScroll).
+  function layout(story){
     diagram.resize()
-    const at=(i,p)=>(ranges[i].top+p*ranges[i].duration)/span
-    positions={opening:0,scaffold:.054,pore:.101,passage:.142,tibia:entry/span,lastDay:1,model:at(0,0)}
-    ;['cells','tissue','stiffness','mechanics','signals','decision','turnover','lamellar'].forEach((name,i)=>positions[name]=at(0,diagram.positions[i]))
-    for(const [key,value] of Object.entries({jaw:0,sockets:.25,socketMid:.625,socketEnd:1}))positions[key]=at(1,value)
+    const at=y=>1+Math.min(y,document.documentElement.scrollHeight-innerHeight)/innerHeight
+    positions={...story,model:at(modelBox.offsetTop)}
+    for(const name of names)positions[name]=positions.model
+    for(const key in socketFrames)positions[key]=at(jawBox.offsetTop)
     for(const id of ['sheep','run','request','about','references']){
       const el=$('#'+id)
-      const centered=el.offsetTop-Math.max(0,(innerHeight-el.offsetHeight)*.5)
-      positions[id]=Math.min(centered,document.documentElement.scrollHeight-innerHeight)/span
+      positions[id]=at(el.offsetTop-Math.max(0,(innerHeight-el.offsetHeight)*.5))
     }
     hook.sections=positions
   }
   const sheep=$('#sheep')
-  function update(){
-    const y=scrollY
-    if(document.hidden)return
-    for(const [i,r] of ranges.entries()){
-      if(y+innerHeight<=r.top||y>=r.top+scenes[i].offsetHeight)continue
-      const f=r.duration?clamp((y-r.top)/r.duration):i?staticSocket:staticModel
+  // Advances both clocks and draws the scenes that are on screen. Returns
+  // how long the page may sleep before the next frame, in seconds.
+  function update(now){
+    if(document.hidden)return Infinity
+    let wait=Infinity
+    for(const [i,el] of scenes.entries()){
+      if(!reduced.matches)wait=Math.min(wait,clocks[i].tick(now))
+      const rect=el.getBoundingClientRect()
+      if(rect.bottom<=0||rect.top>=innerHeight)continue
+      const f=reduced.matches?i?staticSocket:staticModel:clocks[i].value
       if(i===0)diagram.draw(f)
       else sockets(f)
     }
     const rect=sheep.getBoundingClientRect()
     if(rect.bottom>0&&rect.top<innerHeight)
       sheep.style.setProperty('--reveal',reduced.matches?1:1-ease(.57,1,rect.top/innerHeight))
+    return wait
   }
+  // Model steps and socket frames also set that scene to the named frame.
   hook.go=name=>{
     if(!(name in positions))return
-    const i=['cells','tissue','stiffness','mechanics','signals','decision','turnover','lamellar'].indexOf(name)
-    if(reduced.matches){
-      if(i>=0)staticModel=diagram.positions[i]
-      if(name==='jaw')staticSocket=0
-      if(['sockets','socketMid','socketEnd'].includes(name))staticSocket={sockets:.25,socketMid:.625,socketEnd:1}[name]
-    }
+    const i=names.indexOf(name)
+    if(i>=0)go(0,diagram.positions[i])
+    if(name in socketFrames)go(1,socketFrames[name])
     hook.setScroll(positions[name])
   }
-  return {layout,update,state,setDay:diagram.setDay}
+  const frames=()=>({model:clocks[0].value,sockets:clocks[1].value,playing:clocks.map(c=>!reduced.matches&&c.playing)})
+  return {layout,update,state,frames,setDay:diagram.setDay}
 }
