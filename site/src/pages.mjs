@@ -91,7 +91,7 @@ const html=`<!doctype html>
    <div class="opening">
     <h1>${t('How does<br>bone heal?','Kemik nasıl<br>iyileşir?')}</h1>
     <p>${t('SilicoGraft simulates bone healing, one cell and one day at a time.','SilicoGraft ile kemiğin nasıl iyileştiğini hücre hücre, gün gün izleyin.')}</p>
-    <a class="cue" href="#tibia"><span>${arrow}</span>${t('Scroll through a year','Bir yılı görmek için kaydır')}</a>
+    <a class="cue" href="#tibia"><span>${arrow}</span>${t('Watch a year','Bir yılı izle')}</a>
    </div>
    <figure class="mark">
     <img alt="${t('An S-shaped bone with an amber scaffold across its gap.','S biçimindeki kemiğin iki ucunu birleştiren kehribar renkli iskele.')}" width="1000" height="1600" fetchpriority="high" src="${root}assets/symbol.webp">
