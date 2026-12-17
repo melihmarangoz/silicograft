@@ -118,6 +118,8 @@ footer{font-size:.88em}
  .mark{left:50%;top:61%;height:min(48svh,109vw)}
  figcaption{font-size:max(12px,.72em);top:102%}
  .run{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;text-align:center;padding:3.2svh 6vw 1.2svh;background:radial-gradient(ellipse at 50% 48%,#411b30,#241120 50%,#1d101d)}
+ /* The tibia now shares the first screen with the header: start below it. */
+ .active .run{padding-top:calc(var(--head) + 1svh)}
  .info{display:contents}
  .info h2{grid-row:1;font-size:min(9.1vw,5.6svh)}
  .info p{grid-row:2;max-width:26em;margin-top:.7em}
